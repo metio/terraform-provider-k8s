@@ -17,31 +17,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
-      commit_count: ${{ steps.commits.outputs.count }}
+      needed: ${{ steps.gate.outputs.needed }}
       release_version: ${{ steps.release.outputs.version }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0
           persist-credentials: false
-      - id: last_release
-        name: Fetch Last Release
-        run: echo "tag=$(gh release view --json tagName --jq '.tagName')" >> "$GITHUB_OUTPUT"
-        env:
-          GH_TOKEN: ${{ github.token }}
-      - id: commits
-        name: Count Commits
-        run: echo "count=$(git rev-list --count "${LAST_RELEASE}..HEAD")" >> "$GITHUB_OUTPUT"
-        env:
-          LAST_RELEASE: ${{ steps.last_release.outputs.tag }}
+      - id: gate
+        uses: metio/ci/needs-release@bfcb1a4d37c4fd4d5d9c27181191dcad0d04f90c # 2026.11.1211658
+        with:
+          paths: .
       - id: release
         name: Create Release Version
-        if: steps.commits.outputs.count > 0
+        if: steps.gate.outputs.needed == 'true'
         run: echo "version=$(date +'%Y.%-m.%-d')" >> "$GITHUB_OUTPUT"
   build:
     name: Build ${{ matrix.goos }}/${{ matrix.goarch }}
     needs: prepare
-    if: needs.prepare.outputs.commit_count > 0
+    if: needs.prepare.outputs.needed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -127,7 +121,7 @@ jobs:
           server_port: ${{ secrets.MAIL_PORT }}
           username: ${{ secrets.MAIL_USERNAME }}
           password: ${{ secrets.MAIL_PASSWORD }}
-          subject: ${{ github.event.repository.name }} version ${{ needs.prepare.outputs.release_version }} published
+          subject: terraform-provider-k8s version ${{ needs.prepare.outputs.release_version }} published
           body: See ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ needs.prepare.outputs.release_version }} for details.
           to: ${{ secrets.MAIL_RECIPIENT }}
           from: ${{ secrets.MAIL_SENDER }}
@@ -136,5 +130,5 @@ jobs:
         with:
           room_id: ${{ secrets.MATRIX_ROOM_ID }}
           access_token: ${{ secrets.MATRIX_ACCESS_TOKEN }}
-          message: ${{ github.event.repository.name }} version [${{ needs.prepare.outputs.release_version }}](${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ needs.prepare.outputs.release_version }}) published
+          message: terraform-provider-k8s version [${{ needs.prepare.outputs.release_version }}](${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ needs.prepare.outputs.release_version }}) published
           server: ${{ secrets.MATRIX_SERVER }}
