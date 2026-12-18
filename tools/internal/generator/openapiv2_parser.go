@@ -18,9 +18,21 @@ import (
 )
 
 func ParseOpenAPIv2Files(basePath string) []v2high.Swagger {
+	schemas, err := walkOpenAPIv2Files(basePath)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	return schemas
+}
+
+func walkOpenAPIv2Files(basePath string) ([]v2high.Swagger, error) {
 	schemas := make([]v2high.Swagger, 0)
 
 	err := filepath.WalkDir(basePath, func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
 		if !d.IsDir() && strings.HasSuffix(path, ".json") {
 			fileContent, readErr := os.ReadFile(path) // #nosec G122,G304 -- reads the schemas checked into this repository
 			if readErr != nil {
@@ -38,9 +50,6 @@ func ParseOpenAPIv2Files(basePath string) []v2high.Swagger {
 		}
 		return nil
 	})
-	if err != nil {
-		log.Fatal(err)
-	}
 
-	return schemas
+	return schemas, err
 }
