@@ -20,9 +20,21 @@ import (
 var deserializer = clientschema.Codecs.UniversalDeserializer()
 
 func ParseCRDv1Files(basePath string) []*apiextensionsv1.CustomResourceDefinition {
+	crds, err := walkCRDv1Files(basePath)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	return crds
+}
+
+func walkCRDv1Files(basePath string) ([]*apiextensionsv1.CustomResourceDefinition, error) {
 	crds := make([]*apiextensionsv1.CustomResourceDefinition, 0)
 
 	err := filepath.WalkDir(basePath, func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
 		if !d.IsDir() && strings.HasSuffix(path, ".yaml") {
 			file, fileErr := os.ReadFile(path) // #nosec G122,G304 -- reads the schemas checked into this repository
 			if fileErr != nil {
@@ -36,11 +48,8 @@ func ParseCRDv1Files(basePath string) []*apiextensionsv1.CustomResourceDefinitio
 		}
 		return nil
 	})
-	if err != nil {
-		log.Fatal(err)
-	}
 
-	return crds
+	return crds, err
 }
 
 func parseCRDv1(data []byte) (*apiextensionsv1.CustomResourceDefinition, error) {
