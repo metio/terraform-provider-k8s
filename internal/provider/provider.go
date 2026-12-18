@@ -281,7 +281,7 @@ func (p *K8sProvider) Configure(ctx context.Context, req provider.ConfigureReque
 				)
 				return
 			}
-			err = clientcmd.ConfirmUsable(rawConfig, rawConfig.CurrentContext)
+			err = clientcmd.ConfirmUsable(rawConfig, clientContext)
 			if err != nil {
 				resp.Diagnostics.AddError(
 					"Unable to create Kubernetes client",
