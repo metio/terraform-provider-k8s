@@ -41,8 +41,8 @@ type PolicyPodDisruptionBudgetV1ManifestData struct {
 	} `tfsdk:"metadata" json:"metadata"`
 
 	Spec *struct {
-		MaxUnavailable *string `tfsdk:"max_unavailable" json:"maxUnavailable,omitempty"`
-		MinAvailable   *string `tfsdk:"min_available" json:"minAvailable,omitempty"`
+		MaxUnavailable *utilities.IntOrString `tfsdk:"max_unavailable" json:"maxUnavailable,omitempty"`
+		MinAvailable   *utilities.IntOrString `tfsdk:"min_available" json:"minAvailable,omitempty"`
 		Selector       *struct {
 			MatchExpressions *[]struct {
 				Key      *string   `tfsdk:"key" json:"key,omitempty"`

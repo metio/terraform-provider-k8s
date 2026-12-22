@@ -299,16 +299,16 @@ type BatchJobV1ManifestData struct {
 									Name  *string `tfsdk:"name" json:"name,omitempty"`
 									Value *string `tfsdk:"value" json:"value,omitempty"`
 								} `tfsdk:"http_headers" json:"httpHeaders,omitempty"`
-								Path   *string `tfsdk:"path" json:"path,omitempty"`
-								Port   *string `tfsdk:"port" json:"port,omitempty"`
-								Scheme *string `tfsdk:"scheme" json:"scheme,omitempty"`
+								Path   *string                `tfsdk:"path" json:"path,omitempty"`
+								Port   *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+								Scheme *string                `tfsdk:"scheme" json:"scheme,omitempty"`
 							} `tfsdk:"http_get" json:"httpGet,omitempty"`
 							Sleep *struct {
 								Seconds *int64 `tfsdk:"seconds" json:"seconds,omitempty"`
 							} `tfsdk:"sleep" json:"sleep,omitempty"`
 							TcpSocket *struct {
-								Host *string `tfsdk:"host" json:"host,omitempty"`
-								Port *string `tfsdk:"port" json:"port,omitempty"`
+								Host *string                `tfsdk:"host" json:"host,omitempty"`
+								Port *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
 							} `tfsdk:"tcp_socket" json:"tcpSocket,omitempty"`
 						} `tfsdk:"post_start" json:"postStart,omitempty"`
 						PreStop *struct {
@@ -321,16 +321,16 @@ type BatchJobV1ManifestData struct {
 									Name  *string `tfsdk:"name" json:"name,omitempty"`
 									Value *string `tfsdk:"value" json:"value,omitempty"`
 								} `tfsdk:"http_headers" json:"httpHeaders,omitempty"`
-								Path   *string `tfsdk:"path" json:"path,omitempty"`
-								Port   *string `tfsdk:"port" json:"port,omitempty"`
-								Scheme *string `tfsdk:"scheme" json:"scheme,omitempty"`
+								Path   *string                `tfsdk:"path" json:"path,omitempty"`
+								Port   *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+								Scheme *string                `tfsdk:"scheme" json:"scheme,omitempty"`
 							} `tfsdk:"http_get" json:"httpGet,omitempty"`
 							Sleep *struct {
 								Seconds *int64 `tfsdk:"seconds" json:"seconds,omitempty"`
 							} `tfsdk:"sleep" json:"sleep,omitempty"`
 							TcpSocket *struct {
-								Host *string `tfsdk:"host" json:"host,omitempty"`
-								Port *string `tfsdk:"port" json:"port,omitempty"`
+								Host *string                `tfsdk:"host" json:"host,omitempty"`
+								Port *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
 							} `tfsdk:"tcp_socket" json:"tcpSocket,omitempty"`
 						} `tfsdk:"pre_stop" json:"preStop,omitempty"`
 					} `tfsdk:"lifecycle" json:"lifecycle,omitempty"`
@@ -349,16 +349,16 @@ type BatchJobV1ManifestData struct {
 								Name  *string `tfsdk:"name" json:"name,omitempty"`
 								Value *string `tfsdk:"value" json:"value,omitempty"`
 							} `tfsdk:"http_headers" json:"httpHeaders,omitempty"`
-							Path   *string `tfsdk:"path" json:"path,omitempty"`
-							Port   *string `tfsdk:"port" json:"port,omitempty"`
-							Scheme *string `tfsdk:"scheme" json:"scheme,omitempty"`
+							Path   *string                `tfsdk:"path" json:"path,omitempty"`
+							Port   *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+							Scheme *string                `tfsdk:"scheme" json:"scheme,omitempty"`
 						} `tfsdk:"http_get" json:"httpGet,omitempty"`
 						InitialDelaySeconds *int64 `tfsdk:"initial_delay_seconds" json:"initialDelaySeconds,omitempty"`
 						PeriodSeconds       *int64 `tfsdk:"period_seconds" json:"periodSeconds,omitempty"`
 						SuccessThreshold    *int64 `tfsdk:"success_threshold" json:"successThreshold,omitempty"`
 						TcpSocket           *struct {
-							Host *string `tfsdk:"host" json:"host,omitempty"`
-							Port *string `tfsdk:"port" json:"port,omitempty"`
+							Host *string                `tfsdk:"host" json:"host,omitempty"`
+							Port *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
 						} `tfsdk:"tcp_socket" json:"tcpSocket,omitempty"`
 						TerminationGracePeriodSeconds *int64 `tfsdk:"termination_grace_period_seconds" json:"terminationGracePeriodSeconds,omitempty"`
 						TimeoutSeconds                *int64 `tfsdk:"timeout_seconds" json:"timeoutSeconds,omitempty"`
@@ -386,16 +386,16 @@ type BatchJobV1ManifestData struct {
 								Name  *string `tfsdk:"name" json:"name,omitempty"`
 								Value *string `tfsdk:"value" json:"value,omitempty"`
 							} `tfsdk:"http_headers" json:"httpHeaders,omitempty"`
-							Path   *string `tfsdk:"path" json:"path,omitempty"`
-							Port   *string `tfsdk:"port" json:"port,omitempty"`
-							Scheme *string `tfsdk:"scheme" json:"scheme,omitempty"`
+							Path   *string                `tfsdk:"path" json:"path,omitempty"`
+							Port   *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+							Scheme *string                `tfsdk:"scheme" json:"scheme,omitempty"`
 						} `tfsdk:"http_get" json:"httpGet,omitempty"`
 						InitialDelaySeconds *int64 `tfsdk:"initial_delay_seconds" json:"initialDelaySeconds,omitempty"`
 						PeriodSeconds       *int64 `tfsdk:"period_seconds" json:"periodSeconds,omitempty"`
 						SuccessThreshold    *int64 `tfsdk:"success_threshold" json:"successThreshold,omitempty"`
 						TcpSocket           *struct {
-							Host *string `tfsdk:"host" json:"host,omitempty"`
-							Port *string `tfsdk:"port" json:"port,omitempty"`
+							Host *string                `tfsdk:"host" json:"host,omitempty"`
+							Port *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
 						} `tfsdk:"tcp_socket" json:"tcpSocket,omitempty"`
 						TerminationGracePeriodSeconds *int64 `tfsdk:"termination_grace_period_seconds" json:"terminationGracePeriodSeconds,omitempty"`
 						TimeoutSeconds                *int64 `tfsdk:"timeout_seconds" json:"timeoutSeconds,omitempty"`
@@ -461,16 +461,16 @@ type BatchJobV1ManifestData struct {
 								Name  *string `tfsdk:"name" json:"name,omitempty"`
 								Value *string `tfsdk:"value" json:"value,omitempty"`
 							} `tfsdk:"http_headers" json:"httpHeaders,omitempty"`
-							Path   *string `tfsdk:"path" json:"path,omitempty"`
-							Port   *string `tfsdk:"port" json:"port,omitempty"`
-							Scheme *string `tfsdk:"scheme" json:"scheme,omitempty"`
+							Path   *string                `tfsdk:"path" json:"path,omitempty"`
+							Port   *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+							Scheme *string                `tfsdk:"scheme" json:"scheme,omitempty"`
 						} `tfsdk:"http_get" json:"httpGet,omitempty"`
 						InitialDelaySeconds *int64 `tfsdk:"initial_delay_seconds" json:"initialDelaySeconds,omitempty"`
 						PeriodSeconds       *int64 `tfsdk:"period_seconds" json:"periodSeconds,omitempty"`
 						SuccessThreshold    *int64 `tfsdk:"success_threshold" json:"successThreshold,omitempty"`
 						TcpSocket           *struct {
-							Host *string `tfsdk:"host" json:"host,omitempty"`
-							Port *string `tfsdk:"port" json:"port,omitempty"`
+							Host *string                `tfsdk:"host" json:"host,omitempty"`
+							Port *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
 						} `tfsdk:"tcp_socket" json:"tcpSocket,omitempty"`
 						TerminationGracePeriodSeconds *int64 `tfsdk:"termination_grace_period_seconds" json:"terminationGracePeriodSeconds,omitempty"`
 						TimeoutSeconds                *int64 `tfsdk:"timeout_seconds" json:"timeoutSeconds,omitempty"`
@@ -557,16 +557,16 @@ type BatchJobV1ManifestData struct {
 									Name  *string `tfsdk:"name" json:"name,omitempty"`
 									Value *string `tfsdk:"value" json:"value,omitempty"`
 								} `tfsdk:"http_headers" json:"httpHeaders,omitempty"`
-								Path   *string `tfsdk:"path" json:"path,omitempty"`
-								Port   *string `tfsdk:"port" json:"port,omitempty"`
-								Scheme *string `tfsdk:"scheme" json:"scheme,omitempty"`
+								Path   *string                `tfsdk:"path" json:"path,omitempty"`
+								Port   *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+								Scheme *string                `tfsdk:"scheme" json:"scheme,omitempty"`
 							} `tfsdk:"http_get" json:"httpGet,omitempty"`
 							Sleep *struct {
 								Seconds *int64 `tfsdk:"seconds" json:"seconds,omitempty"`
 							} `tfsdk:"sleep" json:"sleep,omitempty"`
 							TcpSocket *struct {
-								Host *string `tfsdk:"host" json:"host,omitempty"`
-								Port *string `tfsdk:"port" json:"port,omitempty"`
+								Host *string                `tfsdk:"host" json:"host,omitempty"`
+								Port *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
 							} `tfsdk:"tcp_socket" json:"tcpSocket,omitempty"`
 						} `tfsdk:"post_start" json:"postStart,omitempty"`
 						PreStop *struct {
@@ -579,16 +579,16 @@ type BatchJobV1ManifestData struct {
 									Name  *string `tfsdk:"name" json:"name,omitempty"`
 									Value *string `tfsdk:"value" json:"value,omitempty"`
 								} `tfsdk:"http_headers" json:"httpHeaders,omitempty"`
-								Path   *string `tfsdk:"path" json:"path,omitempty"`
-								Port   *string `tfsdk:"port" json:"port,omitempty"`
-								Scheme *string `tfsdk:"scheme" json:"scheme,omitempty"`
+								Path   *string                `tfsdk:"path" json:"path,omitempty"`
+								Port   *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+								Scheme *string                `tfsdk:"scheme" json:"scheme,omitempty"`
 							} `tfsdk:"http_get" json:"httpGet,omitempty"`
 							Sleep *struct {
 								Seconds *int64 `tfsdk:"seconds" json:"seconds,omitempty"`
 							} `tfsdk:"sleep" json:"sleep,omitempty"`
 							TcpSocket *struct {
-								Host *string `tfsdk:"host" json:"host,omitempty"`
-								Port *string `tfsdk:"port" json:"port,omitempty"`
+								Host *string                `tfsdk:"host" json:"host,omitempty"`
+								Port *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
 							} `tfsdk:"tcp_socket" json:"tcpSocket,omitempty"`
 						} `tfsdk:"pre_stop" json:"preStop,omitempty"`
 					} `tfsdk:"lifecycle" json:"lifecycle,omitempty"`
@@ -607,16 +607,16 @@ type BatchJobV1ManifestData struct {
 								Name  *string `tfsdk:"name" json:"name,omitempty"`
 								Value *string `tfsdk:"value" json:"value,omitempty"`
 							} `tfsdk:"http_headers" json:"httpHeaders,omitempty"`
-							Path   *string `tfsdk:"path" json:"path,omitempty"`
-							Port   *string `tfsdk:"port" json:"port,omitempty"`
-							Scheme *string `tfsdk:"scheme" json:"scheme,omitempty"`
+							Path   *string                `tfsdk:"path" json:"path,omitempty"`
+							Port   *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+							Scheme *string                `tfsdk:"scheme" json:"scheme,omitempty"`
 						} `tfsdk:"http_get" json:"httpGet,omitempty"`
 						InitialDelaySeconds *int64 `tfsdk:"initial_delay_seconds" json:"initialDelaySeconds,omitempty"`
 						PeriodSeconds       *int64 `tfsdk:"period_seconds" json:"periodSeconds,omitempty"`
 						SuccessThreshold    *int64 `tfsdk:"success_threshold" json:"successThreshold,omitempty"`
 						TcpSocket           *struct {
-							Host *string `tfsdk:"host" json:"host,omitempty"`
-							Port *string `tfsdk:"port" json:"port,omitempty"`
+							Host *string                `tfsdk:"host" json:"host,omitempty"`
+							Port *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
 						} `tfsdk:"tcp_socket" json:"tcpSocket,omitempty"`
 						TerminationGracePeriodSeconds *int64 `tfsdk:"termination_grace_period_seconds" json:"terminationGracePeriodSeconds,omitempty"`
 						TimeoutSeconds                *int64 `tfsdk:"timeout_seconds" json:"timeoutSeconds,omitempty"`
@@ -644,16 +644,16 @@ type BatchJobV1ManifestData struct {
 								Name  *string `tfsdk:"name" json:"name,omitempty"`
 								Value *string `tfsdk:"value" json:"value,omitempty"`
 							} `tfsdk:"http_headers" json:"httpHeaders,omitempty"`
-							Path   *string `tfsdk:"path" json:"path,omitempty"`
-							Port   *string `tfsdk:"port" json:"port,omitempty"`
-							Scheme *string `tfsdk:"scheme" json:"scheme,omitempty"`
+							Path   *string                `tfsdk:"path" json:"path,omitempty"`
+							Port   *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+							Scheme *string                `tfsdk:"scheme" json:"scheme,omitempty"`
 						} `tfsdk:"http_get" json:"httpGet,omitempty"`
 						InitialDelaySeconds *int64 `tfsdk:"initial_delay_seconds" json:"initialDelaySeconds,omitempty"`
 						PeriodSeconds       *int64 `tfsdk:"period_seconds" json:"periodSeconds,omitempty"`
 						SuccessThreshold    *int64 `tfsdk:"success_threshold" json:"successThreshold,omitempty"`
 						TcpSocket           *struct {
-							Host *string `tfsdk:"host" json:"host,omitempty"`
-							Port *string `tfsdk:"port" json:"port,omitempty"`
+							Host *string                `tfsdk:"host" json:"host,omitempty"`
+							Port *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
 						} `tfsdk:"tcp_socket" json:"tcpSocket,omitempty"`
 						TerminationGracePeriodSeconds *int64 `tfsdk:"termination_grace_period_seconds" json:"terminationGracePeriodSeconds,omitempty"`
 						TimeoutSeconds                *int64 `tfsdk:"timeout_seconds" json:"timeoutSeconds,omitempty"`
@@ -719,16 +719,16 @@ type BatchJobV1ManifestData struct {
 								Name  *string `tfsdk:"name" json:"name,omitempty"`
 								Value *string `tfsdk:"value" json:"value,omitempty"`
 							} `tfsdk:"http_headers" json:"httpHeaders,omitempty"`
-							Path   *string `tfsdk:"path" json:"path,omitempty"`
-							Port   *string `tfsdk:"port" json:"port,omitempty"`
-							Scheme *string `tfsdk:"scheme" json:"scheme,omitempty"`
+							Path   *string                `tfsdk:"path" json:"path,omitempty"`
+							Port   *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+							Scheme *string                `tfsdk:"scheme" json:"scheme,omitempty"`
 						} `tfsdk:"http_get" json:"httpGet,omitempty"`
 						InitialDelaySeconds *int64 `tfsdk:"initial_delay_seconds" json:"initialDelaySeconds,omitempty"`
 						PeriodSeconds       *int64 `tfsdk:"period_seconds" json:"periodSeconds,omitempty"`
 						SuccessThreshold    *int64 `tfsdk:"success_threshold" json:"successThreshold,omitempty"`
 						TcpSocket           *struct {
-							Host *string `tfsdk:"host" json:"host,omitempty"`
-							Port *string `tfsdk:"port" json:"port,omitempty"`
+							Host *string                `tfsdk:"host" json:"host,omitempty"`
+							Port *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
 						} `tfsdk:"tcp_socket" json:"tcpSocket,omitempty"`
 						TerminationGracePeriodSeconds *int64 `tfsdk:"termination_grace_period_seconds" json:"terminationGracePeriodSeconds,omitempty"`
 						TimeoutSeconds                *int64 `tfsdk:"timeout_seconds" json:"timeoutSeconds,omitempty"`
@@ -818,16 +818,16 @@ type BatchJobV1ManifestData struct {
 									Name  *string `tfsdk:"name" json:"name,omitempty"`
 									Value *string `tfsdk:"value" json:"value,omitempty"`
 								} `tfsdk:"http_headers" json:"httpHeaders,omitempty"`
-								Path   *string `tfsdk:"path" json:"path,omitempty"`
-								Port   *string `tfsdk:"port" json:"port,omitempty"`
-								Scheme *string `tfsdk:"scheme" json:"scheme,omitempty"`
+								Path   *string                `tfsdk:"path" json:"path,omitempty"`
+								Port   *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+								Scheme *string                `tfsdk:"scheme" json:"scheme,omitempty"`
 							} `tfsdk:"http_get" json:"httpGet,omitempty"`
 							Sleep *struct {
 								Seconds *int64 `tfsdk:"seconds" json:"seconds,omitempty"`
 							} `tfsdk:"sleep" json:"sleep,omitempty"`
 							TcpSocket *struct {
-								Host *string `tfsdk:"host" json:"host,omitempty"`
-								Port *string `tfsdk:"port" json:"port,omitempty"`
+								Host *string                `tfsdk:"host" json:"host,omitempty"`
+								Port *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
 							} `tfsdk:"tcp_socket" json:"tcpSocket,omitempty"`
 						} `tfsdk:"post_start" json:"postStart,omitempty"`
 						PreStop *struct {
@@ -840,16 +840,16 @@ type BatchJobV1ManifestData struct {
 									Name  *string `tfsdk:"name" json:"name,omitempty"`
 									Value *string `tfsdk:"value" json:"value,omitempty"`
 								} `tfsdk:"http_headers" json:"httpHeaders,omitempty"`
-								Path   *string `tfsdk:"path" json:"path,omitempty"`
-								Port   *string `tfsdk:"port" json:"port,omitempty"`
-								Scheme *string `tfsdk:"scheme" json:"scheme,omitempty"`
+								Path   *string                `tfsdk:"path" json:"path,omitempty"`
+								Port   *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+								Scheme *string                `tfsdk:"scheme" json:"scheme,omitempty"`
 							} `tfsdk:"http_get" json:"httpGet,omitempty"`
 							Sleep *struct {
 								Seconds *int64 `tfsdk:"seconds" json:"seconds,omitempty"`
 							} `tfsdk:"sleep" json:"sleep,omitempty"`
 							TcpSocket *struct {
-								Host *string `tfsdk:"host" json:"host,omitempty"`
-								Port *string `tfsdk:"port" json:"port,omitempty"`
+								Host *string                `tfsdk:"host" json:"host,omitempty"`
+								Port *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
 							} `tfsdk:"tcp_socket" json:"tcpSocket,omitempty"`
 						} `tfsdk:"pre_stop" json:"preStop,omitempty"`
 					} `tfsdk:"lifecycle" json:"lifecycle,omitempty"`
@@ -868,16 +868,16 @@ type BatchJobV1ManifestData struct {
 								Name  *string `tfsdk:"name" json:"name,omitempty"`
 								Value *string `tfsdk:"value" json:"value,omitempty"`
 							} `tfsdk:"http_headers" json:"httpHeaders,omitempty"`
-							Path   *string `tfsdk:"path" json:"path,omitempty"`
-							Port   *string `tfsdk:"port" json:"port,omitempty"`
-							Scheme *string `tfsdk:"scheme" json:"scheme,omitempty"`
+							Path   *string                `tfsdk:"path" json:"path,omitempty"`
+							Port   *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+							Scheme *string                `tfsdk:"scheme" json:"scheme,omitempty"`
 						} `tfsdk:"http_get" json:"httpGet,omitempty"`
 						InitialDelaySeconds *int64 `tfsdk:"initial_delay_seconds" json:"initialDelaySeconds,omitempty"`
 						PeriodSeconds       *int64 `tfsdk:"period_seconds" json:"periodSeconds,omitempty"`
 						SuccessThreshold    *int64 `tfsdk:"success_threshold" json:"successThreshold,omitempty"`
 						TcpSocket           *struct {
-							Host *string `tfsdk:"host" json:"host,omitempty"`
-							Port *string `tfsdk:"port" json:"port,omitempty"`
+							Host *string                `tfsdk:"host" json:"host,omitempty"`
+							Port *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
 						} `tfsdk:"tcp_socket" json:"tcpSocket,omitempty"`
 						TerminationGracePeriodSeconds *int64 `tfsdk:"termination_grace_period_seconds" json:"terminationGracePeriodSeconds,omitempty"`
 						TimeoutSeconds                *int64 `tfsdk:"timeout_seconds" json:"timeoutSeconds,omitempty"`
@@ -905,16 +905,16 @@ type BatchJobV1ManifestData struct {
 								Name  *string `tfsdk:"name" json:"name,omitempty"`
 								Value *string `tfsdk:"value" json:"value,omitempty"`
 							} `tfsdk:"http_headers" json:"httpHeaders,omitempty"`
-							Path   *string `tfsdk:"path" json:"path,omitempty"`
-							Port   *string `tfsdk:"port" json:"port,omitempty"`
-							Scheme *string `tfsdk:"scheme" json:"scheme,omitempty"`
+							Path   *string                `tfsdk:"path" json:"path,omitempty"`
+							Port   *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+							Scheme *string                `tfsdk:"scheme" json:"scheme,omitempty"`
 						} `tfsdk:"http_get" json:"httpGet,omitempty"`
 						InitialDelaySeconds *int64 `tfsdk:"initial_delay_seconds" json:"initialDelaySeconds,omitempty"`
 						PeriodSeconds       *int64 `tfsdk:"period_seconds" json:"periodSeconds,omitempty"`
 						SuccessThreshold    *int64 `tfsdk:"success_threshold" json:"successThreshold,omitempty"`
 						TcpSocket           *struct {
-							Host *string `tfsdk:"host" json:"host,omitempty"`
-							Port *string `tfsdk:"port" json:"port,omitempty"`
+							Host *string                `tfsdk:"host" json:"host,omitempty"`
+							Port *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
 						} `tfsdk:"tcp_socket" json:"tcpSocket,omitempty"`
 						TerminationGracePeriodSeconds *int64 `tfsdk:"termination_grace_period_seconds" json:"terminationGracePeriodSeconds,omitempty"`
 						TimeoutSeconds                *int64 `tfsdk:"timeout_seconds" json:"timeoutSeconds,omitempty"`
@@ -980,16 +980,16 @@ type BatchJobV1ManifestData struct {
 								Name  *string `tfsdk:"name" json:"name,omitempty"`
 								Value *string `tfsdk:"value" json:"value,omitempty"`
 							} `tfsdk:"http_headers" json:"httpHeaders,omitempty"`
-							Path   *string `tfsdk:"path" json:"path,omitempty"`
-							Port   *string `tfsdk:"port" json:"port,omitempty"`
-							Scheme *string `tfsdk:"scheme" json:"scheme,omitempty"`
+							Path   *string                `tfsdk:"path" json:"path,omitempty"`
+							Port   *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+							Scheme *string                `tfsdk:"scheme" json:"scheme,omitempty"`
 						} `tfsdk:"http_get" json:"httpGet,omitempty"`
 						InitialDelaySeconds *int64 `tfsdk:"initial_delay_seconds" json:"initialDelaySeconds,omitempty"`
 						PeriodSeconds       *int64 `tfsdk:"period_seconds" json:"periodSeconds,omitempty"`
 						SuccessThreshold    *int64 `tfsdk:"success_threshold" json:"successThreshold,omitempty"`
 						TcpSocket           *struct {
-							Host *string `tfsdk:"host" json:"host,omitempty"`
-							Port *string `tfsdk:"port" json:"port,omitempty"`
+							Host *string                `tfsdk:"host" json:"host,omitempty"`
+							Port *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
 						} `tfsdk:"tcp_socket" json:"tcpSocket,omitempty"`
 						TerminationGracePeriodSeconds *int64 `tfsdk:"termination_grace_period_seconds" json:"terminationGracePeriodSeconds,omitempty"`
 						TimeoutSeconds                *int64 `tfsdk:"timeout_seconds" json:"timeoutSeconds,omitempty"`

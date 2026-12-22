@@ -55,12 +55,12 @@ type ServiceV1ManifestData struct {
 		LoadBalancerIP                *string   `tfsdk:"load_balancer_ip" json:"loadBalancerIP,omitempty"`
 		LoadBalancerSourceRanges      *[]string `tfsdk:"load_balancer_source_ranges" json:"loadBalancerSourceRanges,omitempty"`
 		Ports                         *[]struct {
-			AppProtocol *string `tfsdk:"app_protocol" json:"appProtocol,omitempty"`
-			Name        *string `tfsdk:"name" json:"name,omitempty"`
-			NodePort    *int64  `tfsdk:"node_port" json:"nodePort,omitempty"`
-			Port        *int64  `tfsdk:"port" json:"port,omitempty"`
-			Protocol    *string `tfsdk:"protocol" json:"protocol,omitempty"`
-			TargetPort  *string `tfsdk:"target_port" json:"targetPort,omitempty"`
+			AppProtocol *string                `tfsdk:"app_protocol" json:"appProtocol,omitempty"`
+			Name        *string                `tfsdk:"name" json:"name,omitempty"`
+			NodePort    *int64                 `tfsdk:"node_port" json:"nodePort,omitempty"`
+			Port        *int64                 `tfsdk:"port" json:"port,omitempty"`
+			Protocol    *string                `tfsdk:"protocol" json:"protocol,omitempty"`
+			TargetPort  *utilities.IntOrString `tfsdk:"target_port" json:"targetPort,omitempty"`
 		} `tfsdk:"ports" json:"ports,omitempty"`
 		PublishNotReadyAddresses *bool              `tfsdk:"publish_not_ready_addresses" json:"publishNotReadyAddresses,omitempty"`
 		Selector                 *map[string]string `tfsdk:"selector" json:"selector,omitempty"`
