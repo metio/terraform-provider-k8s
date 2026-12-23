@@ -20,9 +20,12 @@ func (t *openapiv2TypeTranslator) hasNoType() bool {
 }
 
 func (t *openapiv2TypeTranslator) isIntOrString() bool {
+	if len(t.property.Type) > 0 && t.property.Type[0] == "string" && t.property.Format == "int-or-string" {
+		return true
+	}
 	if t.property.Extensions != nil {
 		_, ok := t.property.Extensions.Get("x-kubernetes-int-or-string")
-		return ok || len(t.property.Type) > 0 && t.property.Type[0] == "string" && t.property.Format == "int-or-string"
+		return ok
 	}
 	return false
 }

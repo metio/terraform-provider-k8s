@@ -43,9 +43,9 @@ type NetworkingK8SIoNetworkPolicyV1ManifestData struct {
 	Spec *struct {
 		Egress *[]struct {
 			Ports *[]struct {
-				EndPort  *int64  `tfsdk:"end_port" json:"endPort,omitempty"`
-				Port     *string `tfsdk:"port" json:"port,omitempty"`
-				Protocol *string `tfsdk:"protocol" json:"protocol,omitempty"`
+				EndPort  *int64                 `tfsdk:"end_port" json:"endPort,omitempty"`
+				Port     *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+				Protocol *string                `tfsdk:"protocol" json:"protocol,omitempty"`
 			} `tfsdk:"ports" json:"ports,omitempty"`
 			To *[]struct {
 				IpBlock *struct {
@@ -94,9 +94,9 @@ type NetworkingK8SIoNetworkPolicyV1ManifestData struct {
 				} `tfsdk:"pod_selector" json:"podSelector,omitempty"`
 			} `tfsdk:"from" json:"from,omitempty"`
 			Ports *[]struct {
-				EndPort  *int64  `tfsdk:"end_port" json:"endPort,omitempty"`
-				Port     *string `tfsdk:"port" json:"port,omitempty"`
-				Protocol *string `tfsdk:"protocol" json:"protocol,omitempty"`
+				EndPort  *int64                 `tfsdk:"end_port" json:"endPort,omitempty"`
+				Port     *utilities.IntOrString `tfsdk:"port" json:"port,omitempty"`
+				Protocol *string                `tfsdk:"protocol" json:"protocol,omitempty"`
 			} `tfsdk:"ports" json:"ports,omitempty"`
 		} `tfsdk:"ingress" json:"ingress,omitempty"`
 		PodSelector *struct {

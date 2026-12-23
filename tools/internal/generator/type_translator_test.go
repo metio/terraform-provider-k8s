@@ -474,7 +474,7 @@ func TestTranslateTypeWith(t *testing.T) {
 			attributeType: "schema.StringAttribute",
 			elementType:   "",
 			valueType:     "types.String",
-			goType:        "string",
+			goType:        "utilities.IntOrString",
 			customType:    "",
 		},
 		"CRDv1/string-or-int": {
@@ -487,7 +487,7 @@ func TestTranslateTypeWith(t *testing.T) {
 			attributeType: "schema.StringAttribute",
 			elementType:   "",
 			valueType:     "types.String",
-			goType:        "string",
+			goType:        "utilities.IntOrString",
 			customType:    "",
 		},
 
@@ -966,7 +966,7 @@ func TestTranslateTypeWith(t *testing.T) {
 			attributeType: "schema.StringAttribute",
 			elementType:   "",
 			valueType:     "types.String",
-			goType:        "string",
+			goType:        "utilities.IntOrString",
 			customType:    "",
 		},
 		"OpenAPIv2/string-or-int": {
@@ -979,7 +979,7 @@ func TestTranslateTypeWith(t *testing.T) {
 			attributeType: "schema.StringAttribute",
 			elementType:   "",
 			valueType:     "types.String",
-			goType:        "string",
+			goType:        "utilities.IntOrString",
 			customType:    "",
 		},
 		"custom-types/kyverno_io_cluster_policy_v1/spec.rules.context.apiCall.data.value": {

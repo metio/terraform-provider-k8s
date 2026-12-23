@@ -64,16 +64,16 @@ func translateTypeWith(translator typeTranslator, terraformResourceName string, 
 		customType = ""
 		return
 	}
-	if translator.isString() {
+	if translator.isIntOrString() {
 		//attributeType = "types.StringType"
 		attributeType = "schema.StringAttribute"
 		elementType = ""
 		valueType = "types.String"
-		goType = "string"
+		goType = "utilities.IntOrString"
 		customType = ""
 		return
 	}
-	if translator.isIntOrString() {
+	if translator.isString() {
 		//attributeType = "types.StringType"
 		attributeType = "schema.StringAttribute"
 		elementType = ""
