@@ -106,6 +106,6 @@ var customValidations = map[string]map[string][]string{
 		"spec.template.spec.preemptionPolicy":                        {`stringvalidator.OneOf("Never", "PreemptLowerPriority")`},
 		"spec.template.spec.restartPolicy":                           {`stringvalidator.OneOf("Always", "OnFailure", "Never")`},
 		"spec.template.spec.terminationGracePeriodSeconds":           {"int64validator.AtLeast(0)"},
-		"spec.updateStrategy.type":                                   {`stringvalidator.OneOf("Recreate", "RollingUpdate")`},
+		"spec.updateStrategy.type":                                   {`stringvalidator.OneOf("RollingUpdate", "OnDelete")`},
 	},
 }

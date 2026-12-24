@@ -11012,7 +11012,7 @@ func (r *AppsStatefulSetV1Manifest) Schema(_ context.Context, _ datasource.Schem
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.OneOf("Recreate", "RollingUpdate"),
+									stringvalidator.OneOf("RollingUpdate", "OnDelete"),
 								},
 							},
 						},
