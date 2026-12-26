@@ -6,52 +6,69 @@
 package fetcher
 
 import (
+	"errors"
 	"fmt"
 	"io"
-	"log"
 	"net/http"
 	"os"
 	"path/filepath"
+	"time"
 )
 
-func downloadFile(path string, url string) error {
-	dir := filepath.Dir(path)
-	err := os.MkdirAll(dir, 0o750)
-	if err != nil {
-		log.Printf("error creating %s", dir)
-		log.Fatal(err)
-	}
-	out, err := os.Create(path) // #nosec G304 -- the fetcher derives the path from its own source list
-	if err != nil {
-		return err
-	}
-	defer func(out *os.File) {
-		err = out.Close()
-		if err != nil {
-			log.Fatal(err)
-		}
-	}(out)
+// The timeout covers reading the body and leaves room for the CRD archive, the largest download.
+var httpClient = &http.Client{Timeout: 10 * time.Minute}
 
-	resp, err := http.Get(rawUrl(url))
+// downloadFile downloads url to path. An existing file at path is replaced only by a complete, non-empty body of a
+// 200 response.
+func downloadFile(path string, url string) (err error) {
+	dir := filepath.Dir(path)
+	if err := os.MkdirAll(dir, 0o750); err != nil {
+		return err
+	}
+
+	resp, err := httpClient.Get(rawUrl(url))
 	if err != nil {
 		return err
 	}
-	defer func(Body io.ReadCloser) {
-		err = Body.Close()
-		if err != nil {
-			log.Fatal(err)
-		}
-	}(resp.Body)
+	defer func() {
+		err = errors.Join(err, resp.Body.Close())
+	}()
 
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("bad status: %s", resp.Status)
 	}
 
-	_, err = io.Copy(out, resp.Body)
+	// The temporary file shares the directory of the target so that the rename stays on one filesystem, and its name
+	// does not end in .json so that the generator never picks it up.
+	tmp, err := os.CreateTemp(dir, filepath.Base(path)+".*.download")
 	if err != nil {
 		return err
 	}
-	return nil
+	defer func() {
+		if err != nil {
+			_ = tmp.Close()
+			_ = os.Remove(tmp.Name())
+		}
+	}()
+
+	// CreateTemp restricts the file to its owner, but schemas are public, checked-in data.
+	if err := tmp.Chmod(0o644); err != nil {
+		return err
+	}
+	written, err := io.Copy(tmp, resp.Body)
+	if err != nil {
+		return err
+	}
+	if written == 0 {
+		return errors.New("empty body")
+	}
+	if err := tmp.Sync(); err != nil {
+		return err
+	}
+	if err := tmp.Close(); err != nil {
+		return err
+	}
+	return os.Rename(tmp.Name(), path)
 }
 
 func rawUrl(url string) string {

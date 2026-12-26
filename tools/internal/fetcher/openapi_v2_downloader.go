@@ -6,12 +6,15 @@
 package fetcher
 
 import (
+	"errors"
 	"fmt"
 	"log"
 	"strings"
 )
 
-func DownloadOpenAPIv2(targetDirectory string, filter string) {
+// DownloadOpenAPIv2 tries every source whose URL contains filter and returns the joined failures.
+func DownloadOpenAPIv2(targetDirectory string, filter string) error {
+	var errs []error
 	for _, source := range OpenAPIv2Sources {
 		for _, url := range source.URLs {
 			if strings.Contains(url, filter) || filter == "" {
@@ -19,10 +22,10 @@ func DownloadOpenAPIv2(targetDirectory string, filter string) {
 				targetFile := fmt.Sprintf("%s/%s/swagger.json", targetDirectory, source.ProjectName)
 				err := downloadFile(targetFile, url)
 				if err != nil {
-					log.Printf("cannot handle [%s] because of: %s", url, err)
-					continue
+					errs = append(errs, fmt.Errorf("cannot handle [%s]: %w", url, err))
 				}
 			}
 		}
 	}
+	return errors.Join(errs...)
 }
