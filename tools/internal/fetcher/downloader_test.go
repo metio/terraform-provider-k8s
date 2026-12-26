@@ -6,6 +6,7 @@
 package fetcher
 
 import (
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -22,14 +23,19 @@ func TestDownloadFileKeepsTargetOnFailure(t *testing.T) {
 	closed := httptest.NewServer(http.NotFoundHandler())
 	closed.Close()
 
-	testCases := map[string]string{
-		"server error": serve(t, func(w http.ResponseWriter, _ *http.Request) {
+	testCases := map[string]struct {
+		url      string
+		expected string
+	}{
+		"server error": {url: serve(t, func(w http.ResponseWriter, _ *http.Request) {
 			w.WriteHeader(http.StatusInternalServerError)
-		}),
-		"empty body": serve(t, func(w http.ResponseWriter, _ *http.Request) {
+			_, err := w.Write([]byte("500: Internal Server Error"))
+			assert.NoError(t, err)
+		}), expected: "bad status: 500"},
+		"empty body": {url: serve(t, func(w http.ResponseWriter, _ *http.Request) {
 			w.WriteHeader(http.StatusOK)
-		}),
-		"truncated body": serve(t, func(w http.ResponseWriter, _ *http.Request) {
+		}), expected: "empty body"},
+		"truncated body": {url: serve(t, func(w http.ResponseWriter, _ *http.Request) {
 			conn, _, err := http.NewResponseController(w).Hijack()
 			if err != nil {
 				t.Errorf("cannot hijack connection: %s", err)
@@ -38,16 +44,16 @@ func TestDownloadFileKeepsTargetOnFailure(t *testing.T) {
 			_, err = conn.Write([]byte("HTTP/1.1 200 OK\r\nContent-Length: 100\r\n\r\n{\"swagger\":"))
 			assert.NoError(t, err)
 			assert.NoError(t, conn.Close())
-		}),
-		"transport error": closed.URL,
+		}), expected: io.ErrUnexpectedEOF.Error()},
+		"transport error": {url: closed.URL, expected: "connection refused"},
 	}
 
-	for name, url := range testCases {
+	for name, testCase := range testCases {
 		t.Run(name, func(t *testing.T) {
 			target := filepath.Join(t.TempDir(), "swagger.json")
 			require.NoError(t, os.WriteFile(target, []byte(existingSchema), 0o600))
 
-			assert.Error(t, downloadFile(target, url))
+			assert.ErrorContains(t, downloadFile(target, testCase.url), testCase.expected)
 
 			assertFileContent(t, target, existingSchema)
 			assertOnlyFile(t, target)
