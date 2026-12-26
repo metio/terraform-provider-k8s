@@ -22,18 +22,14 @@ import (
 	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 )
 
-func pointerTo[T any](value T) *T {
-	return &value
-}
-
 func TestCrdv1ExclusiveNumberBoundsAreStrict(t *testing.T) {
 	imports := &AdditionalImports{}
 	extractor := &crdv1ValidatorExtractor{
 		property: &apiextensionsv1.JSONSchemaProps{
 			Type:             "number",
-			Minimum:          pointerTo(0.0),
+			Minimum:          new(0.0),
 			ExclusiveMinimum: true,
-			Maximum:          pointerTo(1.0),
+			Maximum:          new(1.0),
 			ExclusiveMaximum: true,
 		},
 		imports: imports,
@@ -51,8 +47,8 @@ func TestCrdv1InclusiveNumberBoundsAreInclusive(t *testing.T) {
 	extractor := &crdv1ValidatorExtractor{
 		property: &apiextensionsv1.JSONSchemaProps{
 			Type:    "number",
-			Minimum: pointerTo(0.5),
-			Maximum: pointerTo(1.5),
+			Minimum: new(0.5),
+			Maximum: new(1.5),
 		},
 		imports: imports,
 	}
@@ -68,9 +64,9 @@ func TestCrdv1ExclusiveIntegerBoundsAreShifted(t *testing.T) {
 	extractor := &crdv1ValidatorExtractor{
 		property: &apiextensionsv1.JSONSchemaProps{
 			Type:             "integer",
-			Minimum:          pointerTo(0.0),
+			Minimum:          new(0.0),
 			ExclusiveMinimum: true,
-			Maximum:          pointerTo(10.0),
+			Maximum:          new(10.0),
 			ExclusiveMaximum: true,
 		},
 		imports: &AdditionalImports{},
@@ -86,8 +82,8 @@ func TestCrdv1StringLengthsCountCharacters(t *testing.T) {
 	extractor := &crdv1ValidatorExtractor{
 		property: &apiextensionsv1.JSONSchemaProps{
 			Type:      "string",
-			MinLength: pointerTo(int64(2)),
-			MaxLength: pointerTo(int64(3)),
+			MinLength: new(int64(2)),
+			MaxLength: new(int64(3)),
 		},
 		imports: &AdditionalImports{},
 	}
@@ -103,9 +99,9 @@ func TestOpenapiv2ExclusiveNumberBoundsAreStrict(t *testing.T) {
 	extractor := &openapiv2ValidatorExtractor{
 		property: &base.Schema{
 			Type:             []string{"number"},
-			Minimum:          pointerTo(0.0),
+			Minimum:          new(0.0),
 			ExclusiveMinimum: &base.DynamicValue[bool, float64]{A: true},
-			Maximum:          pointerTo(1.0),
+			Maximum:          new(1.0),
 			ExclusiveMaximum: &base.DynamicValue[bool, float64]{A: true},
 		},
 		imports: imports,
@@ -128,8 +124,8 @@ func TestOpenapiv2BoundsWithoutExclusiveFieldsAreInclusive(t *testing.T) {
 			extractor := &openapiv2ValidatorExtractor{
 				property: &base.Schema{
 					Type:    []string{propertyType},
-					Minimum: pointerTo(0.0),
-					Maximum: pointerTo(5.0),
+					Minimum: new(0.0),
+					Maximum: new(5.0),
 				},
 				imports: &AdditionalImports{},
 			}
@@ -143,8 +139,8 @@ func TestOpenapiv2StringLengthsCountCharacters(t *testing.T) {
 	extractor := &openapiv2ValidatorExtractor{
 		property: &base.Schema{
 			Type:      []string{"string"},
-			MinLength: pointerTo(int64(2)),
-			MaxLength: pointerTo(int64(3)),
+			MinLength: new(int64(2)),
+			MaxLength: new(int64(3)),
 		},
 		imports: &AdditionalImports{},
 	}
