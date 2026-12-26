@@ -25,7 +25,9 @@ func main() {
 	}
 
 	if *fetchOpenAPIv2 {
-		fetcher.DownloadOpenAPIv2(fmt.Sprintf("%s/openapi_v2", *schemaDir), *filter)
+		if err := fetcher.DownloadOpenAPIv2(fmt.Sprintf("%s/openapi_v2", *schemaDir), *filter); err != nil {
+			log.Fatal(err)
+		}
 	}
 	if *fetchCRDv1 {
 		fetcher.DownloadCRDv1(fmt.Sprintf("%s/crd_v1", *schemaDir))

@@ -14,8 +14,7 @@ out/${PROVIDER}: $(shell find ./internal -type f -name '*.go' -and -not -name '*
 
 out/fetcher-sentinel: $(shell find ./tools/fetcher -type f -name '*.go') $(shell find ./tools/internal/fetcher -type f -name '*.go')
 	mkdir --parents $(@D)
-	go generate ./tools/fetch.go
-	touch $@
+	go generate ./tools/fetch.go && touch $@
 
 out/generate-sentinel: $(shell find ./tools/generator -type f -name '*.go') $(shell find ./tools/internal/generator -type f -name '*.go') $(shell find ./tools/internal/generator/templates -type f -name '*.tmpl') $(shell find ./schemas/crd_v1 -type f -name '*.yaml') $(shell find ./schemas/openapi_v2 -type f -name '*.json')
 	mkdir --parents $(@D)
