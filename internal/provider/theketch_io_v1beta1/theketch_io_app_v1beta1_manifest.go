@@ -1607,7 +1607,7 @@ func (r *TheketchIoAppV1Beta1Manifest) Schema(_ context.Context, _ datasource.Sc
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -1651,7 +1651,7 @@ func (r *TheketchIoAppV1Beta1Manifest) Schema(_ context.Context, _ datasource.Sc
 															Optional:            false,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(1),
+																stringvalidator.UTF8LengthAtLeast(1),
 															},
 														},
 
@@ -1676,7 +1676,7 @@ func (r *TheketchIoAppV1Beta1Manifest) Schema(_ context.Context, _ datasource.Sc
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -3978,7 +3978,7 @@ func (r *TheketchIoAppV1Beta1Manifest) Schema(_ context.Context, _ datasource.Sc
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(140),
+							stringvalidator.UTF8LengthAtMost(140),
 						},
 					},
 
@@ -4011,7 +4011,7 @@ func (r *TheketchIoAppV1Beta1Manifest) Schema(_ context.Context, _ datasource.Sc
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtLeast(1),
 									},
 								},
 

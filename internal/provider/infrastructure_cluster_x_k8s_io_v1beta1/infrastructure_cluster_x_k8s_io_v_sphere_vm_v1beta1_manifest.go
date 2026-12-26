@@ -888,7 +888,7 @@ func (r *InfrastructureClusterXK8SIoVsphereVmV1Beta1Manifest) Schema(_ context.C
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtLeast(1),
 						},
 					},
 

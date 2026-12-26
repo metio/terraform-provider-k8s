@@ -4171,7 +4171,7 @@ func (r *OrgEclipseCheCheClusterV1Manifest) Schema(_ context.Context, _ datasour
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtMost(63),
+																	stringvalidator.UTF8LengthAtMost(63),
 																	stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 																},
 															},
@@ -4296,7 +4296,7 @@ func (r *OrgEclipseCheCheClusterV1Manifest) Schema(_ context.Context, _ datasour
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtMost(63),
+																	stringvalidator.UTF8LengthAtMost(63),
 																	stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 																},
 															},
@@ -4564,7 +4564,7 @@ func (r *OrgEclipseCheCheClusterV1Manifest) Schema(_ context.Context, _ datasour
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtMost(63),
+																	stringvalidator.UTF8LengthAtMost(63),
 																	stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 																},
 															},
@@ -4649,7 +4649,7 @@ func (r *OrgEclipseCheCheClusterV1Manifest) Schema(_ context.Context, _ datasour
 											Optional:            false,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtMost(63),
+												stringvalidator.UTF8LengthAtMost(63),
 												stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 											},
 										},
@@ -4707,7 +4707,7 @@ func (r *OrgEclipseCheCheClusterV1Manifest) Schema(_ context.Context, _ datasour
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtMost(63),
+																	stringvalidator.UTF8LengthAtMost(63),
 																	stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 																},
 															},
@@ -5040,7 +5040,7 @@ func (r *OrgEclipseCheCheClusterV1Manifest) Schema(_ context.Context, _ datasour
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtMost(63),
+																	stringvalidator.UTF8LengthAtMost(63),
 																	stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 																},
 															},
@@ -5190,7 +5190,7 @@ func (r *OrgEclipseCheCheClusterV1Manifest) Schema(_ context.Context, _ datasour
 																					Optional:            false,
 																					Computed:            false,
 																					Validators: []validator.String{
-																						stringvalidator.LengthAtMost(63),
+																						stringvalidator.UTF8LengthAtMost(63),
 																						stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 																					},
 																				},
@@ -5315,7 +5315,7 @@ func (r *OrgEclipseCheCheClusterV1Manifest) Schema(_ context.Context, _ datasour
 																					Optional:            false,
 																					Computed:            false,
 																					Validators: []validator.String{
-																						stringvalidator.LengthAtMost(63),
+																						stringvalidator.UTF8LengthAtMost(63),
 																						stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 																					},
 																				},
@@ -5557,7 +5557,7 @@ func (r *OrgEclipseCheCheClusterV1Manifest) Schema(_ context.Context, _ datasour
 																					Optional:            false,
 																					Computed:            false,
 																					Validators: []validator.String{
-																						stringvalidator.LengthAtMost(63),
+																						stringvalidator.UTF8LengthAtMost(63),
 																						stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 																					},
 																				},
@@ -5642,7 +5642,7 @@ func (r *OrgEclipseCheCheClusterV1Manifest) Schema(_ context.Context, _ datasour
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtMost(63),
+																	stringvalidator.UTF8LengthAtMost(63),
 																	stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 																},
 															},
@@ -5700,7 +5700,7 @@ func (r *OrgEclipseCheCheClusterV1Manifest) Schema(_ context.Context, _ datasour
 																					Optional:            false,
 																					Computed:            false,
 																					Validators: []validator.String{
-																						stringvalidator.LengthAtMost(63),
+																						stringvalidator.UTF8LengthAtMost(63),
 																						stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 																					},
 																				},

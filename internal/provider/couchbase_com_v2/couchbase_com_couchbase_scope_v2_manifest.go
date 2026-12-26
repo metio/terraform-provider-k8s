@@ -184,8 +184,8 @@ func (r *CouchbaseComCouchbaseScopeV2Manifest) Schema(_ context.Context, _ datas
 											Optional:            false,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtLeast(1),
-												stringvalidator.LengthAtMost(251),
+												stringvalidator.UTF8LengthAtLeast(1),
+												stringvalidator.UTF8LengthAtMost(251),
 												stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9\-][a-zA-Z0-9\-%_]{0,250}$`), ""),
 											},
 										},
@@ -270,8 +270,8 @@ func (r *CouchbaseComCouchbaseScopeV2Manifest) Schema(_ context.Context, _ datas
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
-							stringvalidator.LengthAtMost(251),
+							stringvalidator.UTF8LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtMost(251),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9\-][a-zA-Z0-9\-%_]{0,250}$`), ""),
 						},
 					},

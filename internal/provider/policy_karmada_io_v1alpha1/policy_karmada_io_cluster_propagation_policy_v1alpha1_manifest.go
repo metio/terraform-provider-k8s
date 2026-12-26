@@ -340,8 +340,8 @@ func (r *PolicyKarmadaIoClusterPropagationPolicyV1Alpha1Manifest) Schema(_ conte
 											Optional:            false,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtLeast(1),
-												stringvalidator.LengthAtMost(32),
+												stringvalidator.UTF8LengthAtLeast(1),
+												stringvalidator.UTF8LengthAtMost(32),
 											},
 										},
 

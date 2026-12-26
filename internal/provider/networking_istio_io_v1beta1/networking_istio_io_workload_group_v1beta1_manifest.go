@@ -366,7 +366,7 @@ func (r *NetworkingIstioIoWorkloadGroupV1Beta1Manifest) Schema(_ context.Context
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtMost(256),
+									stringvalidator.UTF8LengthAtMost(256),
 								},
 							},
 
@@ -386,7 +386,7 @@ func (r *NetworkingIstioIoWorkloadGroupV1Beta1Manifest) Schema(_ context.Context
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtMost(2048),
+									stringvalidator.UTF8LengthAtMost(2048),
 								},
 							},
 
@@ -397,7 +397,7 @@ func (r *NetworkingIstioIoWorkloadGroupV1Beta1Manifest) Schema(_ context.Context
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtMost(2048),
+									stringvalidator.UTF8LengthAtMost(2048),
 								},
 							},
 
@@ -417,7 +417,7 @@ func (r *NetworkingIstioIoWorkloadGroupV1Beta1Manifest) Schema(_ context.Context
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtMost(253),
+									stringvalidator.UTF8LengthAtMost(253),
 								},
 							},
 

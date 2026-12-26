@@ -138,7 +138,7 @@ func (r *KueueXK8SIoProvisioningRequestConfigV1Beta1Manifest) Schema(_ context.C
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(253),
+							stringvalidator.UTF8LengthAtMost(253),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$`), ""),
 						},
 					},

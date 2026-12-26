@@ -170,7 +170,7 @@ func (r *InfrastructureClusterXK8SIoIbmvpcclusterV1Beta1Manifest) Schema(_ conte
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtMost(63),
+									stringvalidator.UTF8LengthAtMost(63),
 									stringvalidator.RegexMatches(regexp.MustCompile(`^([a-z]|[a-z][-a-z0-9]*[a-z0-9])$`), ""),
 								},
 							},

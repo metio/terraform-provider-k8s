@@ -590,7 +590,7 @@ func (r *HazelcastComHazelcastV1Alpha1Manifest) Schema(_ context.Context, _ data
 											Optional:            true,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtMost(8),
+												stringvalidator.UTF8LengthAtMost(8),
 											},
 										},
 
@@ -872,7 +872,7 @@ func (r *HazelcastComHazelcastV1Alpha1Manifest) Schema(_ context.Context, _ data
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtLeast(1),
 									},
 								},
 							},
@@ -1081,7 +1081,7 @@ func (r *HazelcastComHazelcastV1Alpha1Manifest) Schema(_ context.Context, _ data
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtLeast(1),
 									},
 								},
 							},
@@ -1183,7 +1183,7 @@ func (r *HazelcastComHazelcastV1Alpha1Manifest) Schema(_ context.Context, _ data
 										Optional:            false,
 										Computed:            false,
 										Validators: []validator.String{
-											stringvalidator.LengthAtLeast(6),
+											stringvalidator.UTF8LengthAtLeast(6),
 										},
 									},
 
@@ -1709,7 +1709,7 @@ func (r *HazelcastComHazelcastV1Alpha1Manifest) Schema(_ context.Context, _ data
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(6),
+													stringvalidator.UTF8LengthAtLeast(6),
 												},
 											},
 
@@ -1761,7 +1761,7 @@ func (r *HazelcastComHazelcastV1Alpha1Manifest) Schema(_ context.Context, _ data
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -1931,7 +1931,7 @@ func (r *HazelcastComHazelcastV1Alpha1Manifest) Schema(_ context.Context, _ data
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtLeast(1),
 									},
 								},
 							},
@@ -3274,7 +3274,7 @@ func (r *HazelcastComHazelcastV1Alpha1Manifest) Schema(_ context.Context, _ data
 										Optional:            false,
 										Computed:            false,
 										Validators: []validator.String{
-											stringvalidator.LengthAtLeast(6),
+											stringvalidator.UTF8LengthAtLeast(6),
 										},
 									},
 

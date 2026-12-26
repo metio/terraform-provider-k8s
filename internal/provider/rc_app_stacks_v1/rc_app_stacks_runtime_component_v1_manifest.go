@@ -4769,7 +4769,7 @@ func (r *RcAppStacksRuntimeComponentV1Manifest) Schema(_ context.Context, _ data
 													Optional:            false,
 													Computed:            false,
 													Validators: []validator.String{
-														stringvalidator.LengthAtLeast(1),
+														stringvalidator.UTF8LengthAtLeast(1),
 													},
 												},
 											},

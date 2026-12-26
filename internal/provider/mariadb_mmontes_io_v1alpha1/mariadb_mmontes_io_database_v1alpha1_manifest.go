@@ -233,7 +233,7 @@ func (r *MariadbMmontesIoDatabaseV1Alpha1Manifest) Schema(_ context.Context, _ d
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(80),
+							stringvalidator.UTF8LengthAtMost(80),
 						},
 					},
 

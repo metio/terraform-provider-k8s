@@ -152,7 +152,7 @@ func (r *SecscanQuayRedhatComImageManifestVulnV1Alpha1Manifest) Schema(_ context
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtLeast(1),
 									},
 								},
 
@@ -163,7 +163,7 @@ func (r *SecscanQuayRedhatComImageManifestVulnV1Alpha1Manifest) Schema(_ context
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtLeast(1),
 									},
 								},
 
@@ -174,7 +174,7 @@ func (r *SecscanQuayRedhatComImageManifestVulnV1Alpha1Manifest) Schema(_ context
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtLeast(1),
 									},
 								},
 
@@ -185,7 +185,7 @@ func (r *SecscanQuayRedhatComImageManifestVulnV1Alpha1Manifest) Schema(_ context
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtLeast(1),
 									},
 								},
 
@@ -201,7 +201,7 @@ func (r *SecscanQuayRedhatComImageManifestVulnV1Alpha1Manifest) Schema(_ context
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -212,7 +212,7 @@ func (r *SecscanQuayRedhatComImageManifestVulnV1Alpha1Manifest) Schema(_ context
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -223,7 +223,7 @@ func (r *SecscanQuayRedhatComImageManifestVulnV1Alpha1Manifest) Schema(_ context
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -234,7 +234,7 @@ func (r *SecscanQuayRedhatComImageManifestVulnV1Alpha1Manifest) Schema(_ context
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -245,7 +245,7 @@ func (r *SecscanQuayRedhatComImageManifestVulnV1Alpha1Manifest) Schema(_ context
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -256,7 +256,7 @@ func (r *SecscanQuayRedhatComImageManifestVulnV1Alpha1Manifest) Schema(_ context
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -267,7 +267,7 @@ func (r *SecscanQuayRedhatComImageManifestVulnV1Alpha1Manifest) Schema(_ context
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 										},
@@ -290,7 +290,7 @@ func (r *SecscanQuayRedhatComImageManifestVulnV1Alpha1Manifest) Schema(_ context
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtLeast(1),
 						},
 					},
 
@@ -301,7 +301,7 @@ func (r *SecscanQuayRedhatComImageManifestVulnV1Alpha1Manifest) Schema(_ context
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtLeast(1),
 						},
 					},
 
@@ -312,7 +312,7 @@ func (r *SecscanQuayRedhatComImageManifestVulnV1Alpha1Manifest) Schema(_ context
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtLeast(1),
 						},
 					},
 				},

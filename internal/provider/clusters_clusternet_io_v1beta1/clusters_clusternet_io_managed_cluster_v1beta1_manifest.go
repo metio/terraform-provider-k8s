@@ -151,7 +151,7 @@ func (r *ClustersClusternetIoManagedClusterV1Beta1Manifest) Schema(_ context.Con
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(512),
+							stringvalidator.UTF8LengthAtMost(512),
 						},
 					},
 

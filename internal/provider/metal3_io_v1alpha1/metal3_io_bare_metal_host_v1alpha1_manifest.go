@@ -579,7 +579,7 @@ func (r *Metal3IoBareMetalHostV1Alpha1Manifest) Schema(_ context.Context, _ data
 											Optional:            true,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtMost(64),
+												stringvalidator.UTF8LengthAtMost(64),
 											},
 										},
 

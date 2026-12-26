@@ -176,7 +176,7 @@ func (r *AzureMicrosoftComAzureSqlDatabaseV1Beta1Manifest) Schema(_ context.Cont
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtLeast(1),
 						},
 					},
 
@@ -203,7 +203,7 @@ func (r *AzureMicrosoftComAzureSqlDatabaseV1Beta1Manifest) Schema(_ context.Cont
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtLeast(1),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^[-\w\._\(\)]+$`), ""),
 						},
 					},
@@ -215,7 +215,7 @@ func (r *AzureMicrosoftComAzureSqlDatabaseV1Beta1Manifest) Schema(_ context.Cont
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtLeast(1),
 						},
 					},
 
@@ -263,7 +263,7 @@ func (r *AzureMicrosoftComAzureSqlDatabaseV1Beta1Manifest) Schema(_ context.Cont
 								Optional:            false,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 

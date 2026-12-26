@@ -400,7 +400,7 @@ func (r *ApisixApacheOrgApisixUpstreamV2Manifest) Schema(_ context.Context, _ da
 										Optional:            true,
 										Computed:            false,
 										Validators: []validator.String{
-											stringvalidator.LengthAtLeast(1),
+											stringvalidator.UTF8LengthAtLeast(1),
 										},
 									},
 
@@ -767,7 +767,7 @@ func (r *ApisixApacheOrgApisixUpstreamV2Manifest) Schema(_ context.Context, _ da
 													Optional:            true,
 													Computed:            false,
 													Validators: []validator.String{
-														stringvalidator.LengthAtLeast(1),
+														stringvalidator.UTF8LengthAtLeast(1),
 													},
 												},
 
@@ -1145,7 +1145,7 @@ func (r *ApisixApacheOrgApisixUpstreamV2Manifest) Schema(_ context.Context, _ da
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtLeast(1),
 									},
 								},
 							},
@@ -1199,7 +1199,7 @@ func (r *ApisixApacheOrgApisixUpstreamV2Manifest) Schema(_ context.Context, _ da
 								Optional:            false,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 
@@ -1210,7 +1210,7 @@ func (r *ApisixApacheOrgApisixUpstreamV2Manifest) Schema(_ context.Context, _ da
 								Optional:            false,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 						},

@@ -251,8 +251,8 @@ func (r *AzureMicrosoftComEventhubV1Alpha1Manifest) Schema(_ context.Context, _ 
 														Optional:            true,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(3),
-															stringvalidator.LengthAtMost(24),
+															stringvalidator.UTF8LengthAtLeast(3),
+															stringvalidator.UTF8LengthAtMost(24),
 															stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]+$`), ""),
 														},
 													},
@@ -264,7 +264,7 @@ func (r *AzureMicrosoftComEventhubV1Alpha1Manifest) Schema(_ context.Context, _ 
 														Optional:            true,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(1),
+															stringvalidator.UTF8LengthAtLeast(1),
 															stringvalidator.RegexMatches(regexp.MustCompile(`^[-\w\._\(\)]+$`), ""),
 														},
 													},
@@ -352,7 +352,7 @@ func (r *AzureMicrosoftComEventhubV1Alpha1Manifest) Schema(_ context.Context, _ 
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtLeast(1),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^[-\w\._\(\)]+$`), ""),
 						},
 					},
