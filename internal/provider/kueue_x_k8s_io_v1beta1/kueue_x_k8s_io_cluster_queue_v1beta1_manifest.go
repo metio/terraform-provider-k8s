@@ -208,7 +208,7 @@ func (r *KueueXK8SIoClusterQueueV1Beta1Manifest) Schema(_ context.Context, _ dat
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(253),
+							stringvalidator.UTF8LengthAtMost(253),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$`), ""),
 						},
 					},
@@ -411,7 +411,7 @@ func (r *KueueXK8SIoClusterQueueV1Beta1Manifest) Schema(_ context.Context, _ dat
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtMost(253),
+													stringvalidator.UTF8LengthAtMost(253),
 													stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$`), ""),
 												},
 											},

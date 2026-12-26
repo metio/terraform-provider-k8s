@@ -342,7 +342,7 @@ func (r *AppsKubeblocksIoConfigConstraintV1Alpha1Manifest) Schema(_ context.Cont
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(128),
+										stringvalidator.UTF8LengthAtMost(128),
 									},
 								},
 
@@ -353,7 +353,7 @@ func (r *AppsKubeblocksIoConfigConstraintV1Alpha1Manifest) Schema(_ context.Cont
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(63),
+										stringvalidator.UTF8LengthAtMost(63),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([a-z0-9\.\-]*[a-z0-9])?$`), ""),
 									},
 								},
@@ -369,7 +369,7 @@ func (r *AppsKubeblocksIoConfigConstraintV1Alpha1Manifest) Schema(_ context.Cont
 											Optional:            true,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtMost(63),
+												stringvalidator.UTF8LengthAtMost(63),
 												stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([a-z0-9\-]*[a-z0-9])?$`), ""),
 											},
 										},
@@ -517,7 +517,7 @@ func (r *AppsKubeblocksIoConfigConstraintV1Alpha1Manifest) Schema(_ context.Cont
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtMost(63),
+													stringvalidator.UTF8LengthAtMost(63),
 													stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([a-z0-9\-]*[a-z0-9])?$`), ""),
 												},
 											},
@@ -554,7 +554,7 @@ func (r *AppsKubeblocksIoConfigConstraintV1Alpha1Manifest) Schema(_ context.Cont
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtMost(128),
+													stringvalidator.UTF8LengthAtMost(128),
 												},
 											},
 
@@ -595,7 +595,7 @@ func (r *AppsKubeblocksIoConfigConstraintV1Alpha1Manifest) Schema(_ context.Cont
 															Optional:            true,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtMost(63),
+																stringvalidator.UTF8LengthAtMost(63),
 																stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z]([a-z0-9\-]*[a-z0-9])?$`), ""),
 															},
 														},
@@ -627,7 +627,7 @@ func (r *AppsKubeblocksIoConfigConstraintV1Alpha1Manifest) Schema(_ context.Cont
 										Optional:            true,
 										Computed:            false,
 										Validators: []validator.String{
-											stringvalidator.LengthAtMost(63),
+											stringvalidator.UTF8LengthAtMost(63),
 											stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([a-z0-9\-]*[a-z0-9])?$`), ""),
 										},
 									},
@@ -706,7 +706,7 @@ func (r *AppsKubeblocksIoConfigConstraintV1Alpha1Manifest) Schema(_ context.Cont
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(63),
+										stringvalidator.UTF8LengthAtMost(63),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([a-z0-9\-]*[a-z0-9])?$`), ""),
 									},
 								},
@@ -799,7 +799,7 @@ func (r *AppsKubeblocksIoConfigConstraintV1Alpha1Manifest) Schema(_ context.Cont
 								Optional:            false,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtMost(128),
+									stringvalidator.UTF8LengthAtMost(128),
 								},
 							},
 
@@ -840,7 +840,7 @@ func (r *AppsKubeblocksIoConfigConstraintV1Alpha1Manifest) Schema(_ context.Cont
 											Optional:            true,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtMost(63),
+												stringvalidator.UTF8LengthAtMost(63),
 												stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z]([a-z0-9\-]*[a-z0-9])?$`), ""),
 											},
 										},

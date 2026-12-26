@@ -196,7 +196,7 @@ func (r *AddonsClusterXK8SIoClusterResourceSetBindingV1Beta1Manifest) Schema(_ c
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 										},

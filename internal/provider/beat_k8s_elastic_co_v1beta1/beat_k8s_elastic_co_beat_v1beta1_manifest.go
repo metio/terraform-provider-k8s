@@ -20766,7 +20766,7 @@ func (r *BeatK8SElasticCoBeatV1Beta1Manifest) Schema(_ context.Context, _ dataso
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(20),
+							stringvalidator.UTF8LengthAtMost(20),
 							stringvalidator.RegexMatches(regexp.MustCompile(`[a-zA-Z0-9-]+`), ""),
 						},
 					},

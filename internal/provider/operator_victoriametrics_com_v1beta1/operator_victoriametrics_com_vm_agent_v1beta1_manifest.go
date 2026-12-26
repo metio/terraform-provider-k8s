@@ -3436,7 +3436,7 @@ func (r *OperatorVictoriametricsComVmagentV1Beta1Manifest) Schema(_ context.Cont
 											Optional:            false,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtLeast(1),
+												stringvalidator.UTF8LengthAtLeast(1),
 											},
 										},
 									},

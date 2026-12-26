@@ -161,8 +161,8 @@ func (r *CouchbaseComCouchbaseMigrationReplicationV2Manifest) Schema(_ context.C
 											Optional:            true,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtLeast(1),
-												stringvalidator.LengthAtMost(251),
+												stringvalidator.UTF8LengthAtLeast(1),
+												stringvalidator.UTF8LengthAtMost(251),
 												stringvalidator.RegexMatches(regexp.MustCompile(`^(_default|[a-zA-Z0-9\-][a-zA-Z0-9\-%_]{0,250})$`), ""),
 											},
 										},
@@ -174,8 +174,8 @@ func (r *CouchbaseComCouchbaseMigrationReplicationV2Manifest) Schema(_ context.C
 											Optional:            false,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtLeast(1),
-												stringvalidator.LengthAtMost(251),
+												stringvalidator.UTF8LengthAtLeast(1),
+												stringvalidator.UTF8LengthAtMost(251),
 												stringvalidator.RegexMatches(regexp.MustCompile(`^(_default|[a-zA-Z0-9\-][a-zA-Z0-9\-%_]{0,250})$`), ""),
 											},
 										},
@@ -207,7 +207,7 @@ func (r *CouchbaseComCouchbaseMigrationReplicationV2Manifest) Schema(_ context.C
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(100),
+							stringvalidator.UTF8LengthAtMost(100),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9-_%\.]{1,100}$`), ""),
 						},
 					},
@@ -246,7 +246,7 @@ func (r *CouchbaseComCouchbaseMigrationReplicationV2Manifest) Schema(_ context.C
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(100),
+							stringvalidator.UTF8LengthAtMost(100),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9-_%\.]{1,100}$`), ""),
 						},
 					},

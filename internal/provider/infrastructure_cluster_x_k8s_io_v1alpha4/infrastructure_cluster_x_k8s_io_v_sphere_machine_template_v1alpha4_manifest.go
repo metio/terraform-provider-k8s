@@ -525,7 +525,7 @@ func (r *InfrastructureClusterXK8SIoVsphereMachineTemplateV1Alpha4Manifest) Sche
 										Optional:            false,
 										Computed:            false,
 										Validators: []validator.String{
-											stringvalidator.LengthAtLeast(1),
+											stringvalidator.UTF8LengthAtLeast(1),
 										},
 									},
 

@@ -46,16 +46,22 @@ func (v *crdv1ValidatorExtractor) integerWithEnums() string {
 
 func (v *crdv1ValidatorExtractor) numberWithMinimum() string {
 	if v.property.Type == "number" && v.property.Minimum != nil {
+		if v.property.ExclusiveMinimum {
+			return fmt.Sprintf("validators.Float64GreaterThanValidator(%v)", *v.property.Minimum)
+		}
 		v.imports.Float64Validator = true
-		return fmt.Sprintf("float64validator.AtLeast(%v)", crdv1MinValue(v.property))
+		return fmt.Sprintf("float64validator.AtLeast(%v)", *v.property.Minimum)
 	}
 	return ""
 }
 
 func (v *crdv1ValidatorExtractor) numberWithMaximum() string {
 	if v.property.Type == "number" && v.property.Maximum != nil {
+		if v.property.ExclusiveMaximum {
+			return fmt.Sprintf("validators.Float64LessThanValidator(%v)", *v.property.Maximum)
+		}
 		v.imports.Float64Validator = true
-		return fmt.Sprintf("float64validator.AtMost(%v)", crdv1MaxValue(v.property))
+		return fmt.Sprintf("float64validator.AtMost(%v)", *v.property.Maximum)
 	}
 	return ""
 }
@@ -86,7 +92,7 @@ func (v *crdv1ValidatorExtractor) stringWithDateTimeFormat() string {
 func (v *crdv1ValidatorExtractor) stringWithMinimumLength() string {
 	if v.property.Type == "string" && v.property.MinLength != nil {
 		v.imports.StringValidator = true
-		return fmt.Sprintf("stringvalidator.LengthAtLeast(%v)", *v.property.MinLength)
+		return fmt.Sprintf("stringvalidator.UTF8LengthAtLeast(%v)", *v.property.MinLength)
 	}
 	return ""
 }
@@ -94,7 +100,7 @@ func (v *crdv1ValidatorExtractor) stringWithMinimumLength() string {
 func (v *crdv1ValidatorExtractor) stringWithMaximumLength() string {
 	if v.property.Type == "string" && v.property.MaxLength != nil {
 		v.imports.StringValidator = true
-		return fmt.Sprintf("stringvalidator.LengthAtMost(%v)", *v.property.MaxLength)
+		return fmt.Sprintf("stringvalidator.UTF8LengthAtMost(%v)", *v.property.MaxLength)
 	}
 	return ""
 }
@@ -159,6 +165,7 @@ func crdv1FloatEnums(enums []apiextensionsv1.JSON) []float64 {
 	return values
 }
 
+// The shift by one is exact for integer properties only.
 func crdv1MaxValue(prop *apiextensionsv1.JSONSchemaProps) float64 {
 	max := *prop.Maximum
 	if prop.ExclusiveMaximum {
@@ -167,6 +174,7 @@ func crdv1MaxValue(prop *apiextensionsv1.JSONSchemaProps) float64 {
 	return max
 }
 
+// The shift by one is exact for integer properties only.
 func crdv1MinValue(prop *apiextensionsv1.JSONSchemaProps) float64 {
 	min := *prop.Minimum
 	if prop.ExclusiveMinimum {

@@ -250,7 +250,7 @@ func (r *PolicyNetworkingK8SIoAdminNetworkPolicyV1Alpha1Manifest) Schema(_ conte
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(100),
+										stringvalidator.UTF8LengthAtMost(100),
 									},
 								},
 
@@ -746,7 +746,7 @@ func (r *PolicyNetworkingK8SIoAdminNetworkPolicyV1Alpha1Manifest) Schema(_ conte
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(100),
+										stringvalidator.UTF8LengthAtMost(100),
 									},
 								},
 

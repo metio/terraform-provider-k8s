@@ -184,8 +184,8 @@ func (r *OracleDbAnthosapisComDatabaseV1Alpha1Manifest) Schema(_ context.Context
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(5),
-							stringvalidator.LengthAtMost(30),
+							stringvalidator.UTF8LengthAtLeast(5),
+							stringvalidator.UTF8LengthAtMost(30),
 						},
 					},
 

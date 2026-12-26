@@ -173,7 +173,7 @@ func (r *LbLbconfigCarlosedpComExternalLoadBalancerV1Manifest) Schema(_ context.
 								Optional:            false,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 
@@ -239,8 +239,8 @@ func (r *LbLbconfigCarlosedpComExternalLoadBalancerV1Manifest) Schema(_ context.
 								Optional:            false,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
-									stringvalidator.LengthAtMost(255),
+									stringvalidator.UTF8LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtMost(255),
 								},
 							},
 
@@ -317,8 +317,8 @@ func (r *LbLbconfigCarlosedpComExternalLoadBalancerV1Manifest) Schema(_ context.
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
-							stringvalidator.LengthAtMost(15),
+							stringvalidator.UTF8LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtMost(15),
 						},
 					},
 				},

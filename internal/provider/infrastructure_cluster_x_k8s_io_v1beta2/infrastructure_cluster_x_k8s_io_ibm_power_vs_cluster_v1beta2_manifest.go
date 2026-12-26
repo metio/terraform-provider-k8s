@@ -299,8 +299,8 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(3),
-									stringvalidator.LengthAtMost(63),
+									stringvalidator.UTF8LengthAtLeast(3),
+									stringvalidator.UTF8LengthAtMost(63),
 									stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$`), ""),
 								},
 							},
@@ -396,8 +396,8 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
-													stringvalidator.LengthAtMost(63),
+													stringvalidator.UTF8LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtMost(63),
 													stringvalidator.RegexMatches(regexp.MustCompile(`^([a-z]|[a-z][-a-z0-9]*[a-z0-9])$`), ""),
 												},
 											},
@@ -533,8 +533,8 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
-													stringvalidator.LengthAtMost(63),
+													stringvalidator.UTF8LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtMost(63),
 													stringvalidator.RegexMatches(regexp.MustCompile(`^([a-z]|[a-z][-a-z0-9]*[a-z0-9])$`), ""),
 												},
 											},
@@ -563,8 +563,8 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
-										stringvalidator.LengthAtMost(64),
+										stringvalidator.UTF8LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtMost(64),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^[-0-9a-z_]+$`), ""),
 									},
 								},
@@ -576,8 +576,8 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
-										stringvalidator.LengthAtMost(63),
+										stringvalidator.UTF8LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtMost(63),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^([a-z]|[a-z][-a-z0-9]*[a-z0-9])$`), ""),
 									},
 								},
@@ -602,7 +602,7 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -613,7 +613,7 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 										},
@@ -635,7 +635,7 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -646,7 +646,7 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 										},
@@ -673,7 +673,7 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 
@@ -684,7 +684,7 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 
@@ -695,7 +695,7 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 						},
@@ -715,7 +715,7 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 
@@ -726,7 +726,7 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 
@@ -737,7 +737,7 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 						},
@@ -757,7 +757,7 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 
@@ -768,7 +768,7 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 
@@ -779,7 +779,7 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 						},
@@ -823,8 +823,8 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
-									stringvalidator.LengthAtMost(63),
+									stringvalidator.UTF8LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtMost(63),
 									stringvalidator.RegexMatches(regexp.MustCompile(`^([a-zA-Z]|[a-zA-Z][-_a-zA-Z0-9]*[a-zA-Z0-9])$`), ""),
 								},
 							},
@@ -845,8 +845,8 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
-									stringvalidator.LengthAtMost(64),
+									stringvalidator.UTF8LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtMost(64),
 									stringvalidator.RegexMatches(regexp.MustCompile(`^[-0-9a-z_]+$`), ""),
 								},
 							},
@@ -858,8 +858,8 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
-									stringvalidator.LengthAtMost(63),
+									stringvalidator.UTF8LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtMost(63),
 									stringvalidator.RegexMatches(regexp.MustCompile(`^([a-z]|[a-z][-a-z0-9]*[a-z0-9])$`), ""),
 								},
 							},
@@ -1204,8 +1204,8 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
-										stringvalidator.LengthAtMost(64),
+										stringvalidator.UTF8LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtMost(64),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^[-0-9a-z_]+$`), ""),
 									},
 								},
@@ -1217,8 +1217,8 @@ func (r *InfrastructureClusterXK8SIoIbmpowerVsclusterV1Beta2Manifest) Schema(_ c
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
-										stringvalidator.LengthAtMost(63),
+										stringvalidator.UTF8LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtMost(63),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^([a-z]|[a-z][-a-z0-9]*[a-z0-9])$`), ""),
 									},
 								},

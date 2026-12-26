@@ -309,7 +309,7 @@ func (r *SlothSlokDevPrometheusServiceLevelV1Manifest) Schema(_ context.Context,
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(128),
+										stringvalidator.UTF8LengthAtMost(128),
 									},
 								},
 

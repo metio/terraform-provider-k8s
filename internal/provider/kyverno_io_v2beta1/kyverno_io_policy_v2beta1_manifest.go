@@ -4007,7 +4007,7 @@ func (r *KyvernoIoPolicyV2Beta1Manifest) Schema(_ context.Context, _ datasource.
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(63),
+										stringvalidator.UTF8LengthAtMost(63),
 									},
 								},
 

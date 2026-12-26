@@ -296,8 +296,8 @@ func (r *AppmeshK8SAwsVirtualGatewayV1Beta2Manifest) Schema(_ context.Context, _
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
-																	stringvalidator.LengthAtMost(255),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtMost(255),
 																},
 															},
 
@@ -308,8 +308,8 @@ func (r *AppmeshK8SAwsVirtualGatewayV1Beta2Manifest) Schema(_ context.Context, _
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
-																	stringvalidator.LengthAtMost(255),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtMost(255),
 																},
 															},
 														},
@@ -421,8 +421,8 @@ func (r *AppmeshK8SAwsVirtualGatewayV1Beta2Manifest) Schema(_ context.Context, _
 																		Optional:            false,
 																		Computed:            false,
 																		Validators: []validator.String{
-																			stringvalidator.LengthAtLeast(1),
-																			stringvalidator.LengthAtMost(255),
+																			stringvalidator.UTF8LengthAtLeast(1),
+																			stringvalidator.UTF8LengthAtMost(255),
 																		},
 																	},
 																},
@@ -768,8 +768,8 @@ func (r *AppmeshK8SAwsVirtualGatewayV1Beta2Manifest) Schema(_ context.Context, _
 															Optional:            false,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(1),
-																stringvalidator.LengthAtMost(255),
+																stringvalidator.UTF8LengthAtLeast(1),
+																stringvalidator.UTF8LengthAtMost(255),
 															},
 														},
 
@@ -780,8 +780,8 @@ func (r *AppmeshK8SAwsVirtualGatewayV1Beta2Manifest) Schema(_ context.Context, _
 															Optional:            false,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(1),
-																stringvalidator.LengthAtMost(255),
+																stringvalidator.UTF8LengthAtLeast(1),
+																stringvalidator.UTF8LengthAtMost(255),
 															},
 														},
 													},
@@ -887,8 +887,8 @@ func (r *AppmeshK8SAwsVirtualGatewayV1Beta2Manifest) Schema(_ context.Context, _
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
-																		stringvalidator.LengthAtMost(255),
+																		stringvalidator.UTF8LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtMost(255),
 																	},
 																},
 															},
@@ -963,7 +963,7 @@ func (r *AppmeshK8SAwsVirtualGatewayV1Beta2Manifest) Schema(_ context.Context, _
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtLeast(1),
 																	},
 																},
 
@@ -974,7 +974,7 @@ func (r *AppmeshK8SAwsVirtualGatewayV1Beta2Manifest) Schema(_ context.Context, _
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtLeast(1),
 																	},
 																},
 															},
@@ -1004,8 +1004,8 @@ func (r *AppmeshK8SAwsVirtualGatewayV1Beta2Manifest) Schema(_ context.Context, _
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
-													stringvalidator.LengthAtMost(255),
+													stringvalidator.UTF8LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtMost(255),
 												},
 											},
 										},

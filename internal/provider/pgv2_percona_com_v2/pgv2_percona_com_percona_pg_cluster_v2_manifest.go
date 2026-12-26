@@ -6188,7 +6188,7 @@ func (r *Pgv2PerconaComPerconaPgclusterV2Manifest) Schema(_ context.Context, _ d
 															Optional:            true,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(6),
+																stringvalidator.UTF8LengthAtLeast(6),
 															},
 														},
 
@@ -6199,7 +6199,7 @@ func (r *Pgv2PerconaComPerconaPgclusterV2Manifest) Schema(_ context.Context, _ d
 															Optional:            true,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(6),
+																stringvalidator.UTF8LengthAtLeast(6),
 															},
 														},
 
@@ -6210,7 +6210,7 @@ func (r *Pgv2PerconaComPerconaPgclusterV2Manifest) Schema(_ context.Context, _ d
 															Optional:            true,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(6),
+																stringvalidator.UTF8LengthAtLeast(6),
 															},
 														},
 													},
@@ -9002,7 +9002,7 @@ func (r *Pgv2PerconaComPerconaPgclusterV2Manifest) Schema(_ context.Context, _ d
 														Optional:            true,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(6),
+															stringvalidator.UTF8LengthAtLeast(6),
 														},
 													},
 
@@ -9013,7 +9013,7 @@ func (r *Pgv2PerconaComPerconaPgclusterV2Manifest) Schema(_ context.Context, _ d
 														Optional:            true,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(6),
+															stringvalidator.UTF8LengthAtLeast(6),
 														},
 													},
 
@@ -9024,7 +9024,7 @@ func (r *Pgv2PerconaComPerconaPgclusterV2Manifest) Schema(_ context.Context, _ d
 														Optional:            true,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(6),
+															stringvalidator.UTF8LengthAtLeast(6),
 														},
 													},
 												},
@@ -16085,7 +16085,7 @@ func (r *Pgv2PerconaComPerconaPgclusterV2Manifest) Schema(_ context.Context, _ d
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 													stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z][a-z0-9]*$`), ""),
 												},
 											},
@@ -20969,8 +20969,8 @@ func (r *Pgv2PerconaComPerconaPgclusterV2Manifest) Schema(_ context.Context, _ d
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
-										stringvalidator.LengthAtMost(63),
+										stringvalidator.UTF8LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtMost(63),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 									},
 								},
@@ -20982,7 +20982,7 @@ func (r *Pgv2PerconaComPerconaPgclusterV2Manifest) Schema(_ context.Context, _ d
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(200),
+										stringvalidator.UTF8LengthAtMost(200),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^[^;]*$`), ""),
 									},
 								},
@@ -21014,8 +21014,8 @@ func (r *Pgv2PerconaComPerconaPgclusterV2Manifest) Schema(_ context.Context, _ d
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
-										stringvalidator.LengthAtMost(63),
+										stringvalidator.UTF8LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtMost(63),
 									},
 								},
 							},

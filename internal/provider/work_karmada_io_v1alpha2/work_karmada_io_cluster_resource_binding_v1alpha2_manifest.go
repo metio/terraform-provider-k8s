@@ -405,7 +405,7 @@ func (r *WorkKarmadaIoClusterResourceBindingV1Alpha2Manifest) Schema(_ context.C
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(1024),
+										stringvalidator.UTF8LengthAtMost(1024),
 									},
 								},
 
@@ -424,8 +424,8 @@ func (r *WorkKarmadaIoClusterResourceBindingV1Alpha2Manifest) Schema(_ context.C
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
-										stringvalidator.LengthAtMost(32),
+										stringvalidator.UTF8LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtMost(32),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$`), ""),
 									},
 								},
@@ -468,8 +468,8 @@ func (r *WorkKarmadaIoClusterResourceBindingV1Alpha2Manifest) Schema(_ context.C
 											Optional:            false,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtLeast(1),
-												stringvalidator.LengthAtMost(32),
+												stringvalidator.UTF8LengthAtLeast(1),
+												stringvalidator.UTF8LengthAtMost(32),
 											},
 										},
 

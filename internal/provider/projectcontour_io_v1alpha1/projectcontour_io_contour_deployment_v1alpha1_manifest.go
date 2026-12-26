@@ -3629,7 +3629,7 @@ func (r *ProjectcontourIoContourDeploymentV1Alpha1Manifest) Schema(_ context.Con
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -3665,7 +3665,7 @@ func (r *ProjectcontourIoContourDeploymentV1Alpha1Manifest) Schema(_ context.Con
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -3701,7 +3701,7 @@ func (r *ProjectcontourIoContourDeploymentV1Alpha1Manifest) Schema(_ context.Con
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -3942,8 +3942,8 @@ func (r *ProjectcontourIoContourDeploymentV1Alpha1Manifest) Schema(_ context.Con
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
-													stringvalidator.LengthAtMost(253),
+													stringvalidator.UTF8LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtMost(253),
 												},
 											},
 
@@ -4197,7 +4197,7 @@ func (r *ProjectcontourIoContourDeploymentV1Alpha1Manifest) Schema(_ context.Con
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -4208,7 +4208,7 @@ func (r *ProjectcontourIoContourDeploymentV1Alpha1Manifest) Schema(_ context.Con
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -4219,7 +4219,7 @@ func (r *ProjectcontourIoContourDeploymentV1Alpha1Manifest) Schema(_ context.Con
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 										},
@@ -4299,7 +4299,7 @@ func (r *ProjectcontourIoContourDeploymentV1Alpha1Manifest) Schema(_ context.Con
 										Optional:            true,
 										Computed:            false,
 										Validators: []validator.String{
-											stringvalidator.LengthAtLeast(1),
+											stringvalidator.UTF8LengthAtLeast(1),
 										},
 									},
 
@@ -4404,8 +4404,8 @@ func (r *ProjectcontourIoContourDeploymentV1Alpha1Manifest) Schema(_ context.Con
 										Optional:            true,
 										Computed:            false,
 										Validators: []validator.String{
-											stringvalidator.LengthAtLeast(1),
-											stringvalidator.LengthAtMost(253),
+											stringvalidator.UTF8LengthAtLeast(1),
+											stringvalidator.UTF8LengthAtMost(253),
 										},
 									},
 
@@ -4563,7 +4563,7 @@ func (r *ProjectcontourIoContourDeploymentV1Alpha1Manifest) Schema(_ context.Con
 																				Optional:            true,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtLeast(1),
 																				},
 																			},
 																		},
@@ -4592,7 +4592,7 @@ func (r *ProjectcontourIoContourDeploymentV1Alpha1Manifest) Schema(_ context.Con
 																				Optional:            true,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtLeast(1),
 																				},
 																			},
 
@@ -4603,7 +4603,7 @@ func (r *ProjectcontourIoContourDeploymentV1Alpha1Manifest) Schema(_ context.Con
 																				Optional:            true,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtLeast(1),
 																				},
 																			},
 																		},
@@ -4722,7 +4722,7 @@ func (r *ProjectcontourIoContourDeploymentV1Alpha1Manifest) Schema(_ context.Con
 																				Optional:            true,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtLeast(1),
 																				},
 																			},
 																		},
@@ -4930,7 +4930,7 @@ func (r *ProjectcontourIoContourDeploymentV1Alpha1Manifest) Schema(_ context.Con
 										Optional:            true,
 										Computed:            false,
 										Validators: []validator.String{
-											stringvalidator.LengthAtLeast(1),
+											stringvalidator.UTF8LengthAtLeast(1),
 										},
 									},
 

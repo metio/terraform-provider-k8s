@@ -816,7 +816,7 @@ func (r *AwxAnsibleComAwxV1Beta1Manifest) Schema(_ context.Context, _ datasource
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(255),
+							stringvalidator.UTF8LengthAtMost(255),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][-a-zA-Z0-9]{0,253}[a-zA-Z0-9]$`), ""),
 						},
 					},
@@ -1674,7 +1674,7 @@ func (r *AwxAnsibleComAwxV1Beta1Manifest) Schema(_ context.Context, _ datasource
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(255),
+							stringvalidator.UTF8LengthAtMost(255),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][-a-zA-Z0-9]{0,253}[a-zA-Z0-9]$`), ""),
 						},
 					},
@@ -2531,7 +2531,7 @@ func (r *AwxAnsibleComAwxV1Beta1Manifest) Schema(_ context.Context, _ datasource
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(255),
+							stringvalidator.UTF8LengthAtMost(255),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][-a-zA-Z0-9]{0,253}[a-zA-Z0-9]$`), ""),
 						},
 					},
@@ -3233,7 +3233,7 @@ func (r *AwxAnsibleComAwxV1Beta1Manifest) Schema(_ context.Context, _ datasource
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(255),
+							stringvalidator.UTF8LengthAtMost(255),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9][-a-zA-Z0-9]{0,253}[a-zA-Z0-9]$`), ""),
 						},
 					},

@@ -144,7 +144,7 @@ func (r *NotificationToolkitFluxcdIoProviderV1Beta2Manifest) Schema(_ context.Co
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(2048),
+							stringvalidator.UTF8LengthAtMost(2048),
 						},
 					},
 
@@ -172,7 +172,7 @@ func (r *NotificationToolkitFluxcdIoProviderV1Beta2Manifest) Schema(_ context.Co
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(2048),
+							stringvalidator.UTF8LengthAtMost(2048),
 						},
 					},
 
@@ -194,7 +194,7 @@ func (r *NotificationToolkitFluxcdIoProviderV1Beta2Manifest) Schema(_ context.Co
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(2048),
+							stringvalidator.UTF8LengthAtMost(2048),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^(http|https)://.*$`), ""),
 						},
 					},
@@ -253,7 +253,7 @@ func (r *NotificationToolkitFluxcdIoProviderV1Beta2Manifest) Schema(_ context.Co
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(2048),
+							stringvalidator.UTF8LengthAtMost(2048),
 						},
 					},
 				},

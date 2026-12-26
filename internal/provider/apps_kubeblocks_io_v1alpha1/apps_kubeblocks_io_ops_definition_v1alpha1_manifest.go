@@ -1530,7 +1530,7 @@ func (r *AppsKubeblocksIoOpsDefinitionV1Alpha1Manifest) Schema(_ context.Context
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(20),
+										stringvalidator.UTF8LengthAtMost(20),
 									},
 								},
 
@@ -10297,7 +10297,7 @@ func (r *AppsKubeblocksIoOpsDefinitionV1Alpha1Manifest) Schema(_ context.Context
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(32),
+										stringvalidator.UTF8LengthAtMost(32),
 									},
 								},
 
@@ -10423,7 +10423,7 @@ func (r *AppsKubeblocksIoOpsDefinitionV1Alpha1Manifest) Schema(_ context.Context
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(32),
+										stringvalidator.UTF8LengthAtMost(32),
 									},
 								},
 

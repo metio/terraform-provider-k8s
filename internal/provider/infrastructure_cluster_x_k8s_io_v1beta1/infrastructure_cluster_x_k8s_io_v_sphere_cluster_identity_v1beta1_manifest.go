@@ -190,7 +190,7 @@ func (r *InfrastructureClusterXK8SIoVsphereClusterIdentityV1Beta1Manifest) Schem
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtLeast(1),
 						},
 					},
 				},
