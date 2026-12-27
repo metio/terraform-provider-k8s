@@ -83,7 +83,7 @@ func (r *CertificatesK8SIoCertificateSigningRequestV1Manifest) Schema(_ context.
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							validators.NameValidator(),
+							validators.PathSegmentNameValidator(),
 							stringvalidator.LengthAtLeast(1),
 						},
 					},

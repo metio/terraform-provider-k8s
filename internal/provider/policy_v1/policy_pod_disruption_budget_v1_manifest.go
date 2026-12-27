@@ -87,7 +87,7 @@ func (r *PolicyPodDisruptionBudgetV1Manifest) Schema(_ context.Context, _ dataso
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							validators.NameValidator(),
+							validators.PathSegmentNameValidator(),
 							stringvalidator.LengthAtLeast(1),
 						},
 					},

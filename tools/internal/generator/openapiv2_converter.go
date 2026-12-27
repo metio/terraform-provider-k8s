@@ -58,15 +58,16 @@ func openAPIv2AsTemplateData(definition *base.SchemaProxy, namespaced bool) *Tem
 	typeName := resourceTypeName(group, kind, version)
 
 	return &TemplateData{
-		BT:            "`",
-		Package:       goPackageName(group, version),
-		Group:         group,
-		Version:       version,
-		Kind:          kind,
-		PluralKind:    pluralForm(kind),
-		Namespaced:    namespaced,
-		SensitiveYAML: hasSensitiveAttributes(typeName),
-		Description:   description(schema.Description),
+		BT:              "`",
+		Package:         goPackageName(group, version),
+		Group:           group,
+		Version:         version,
+		Kind:            kind,
+		PluralKind:      pluralForm(kind),
+		Namespaced:      namespaced,
+		PathSegmentName: hasPathSegmentName(group, kind),
+		SensitiveYAML:   hasSensitiveAttributes(typeName),
+		Description:     description(schema.Description),
 
 		ResourceFile:         resourceFile(group, kind, version),
 		ResourceTestFile:     resourceTestFile(group, kind, version),

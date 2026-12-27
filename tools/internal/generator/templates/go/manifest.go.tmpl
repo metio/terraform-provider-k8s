@@ -113,7 +113,7 @@ func (r *{{ .ManifestTypeStruct }}) Schema(_ context.Context, _ datasource.Schem
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							validators.NameValidator(),
+							{{ if .PathSegmentName }}validators.PathSegmentNameValidator(){{ else }}validators.NameValidator(){{ end }},
 							stringvalidator.LengthAtLeast(1),
 						},
 					},
