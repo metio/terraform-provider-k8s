@@ -193,13 +193,33 @@ func (t *openapiv2TypeTranslator) itemsHaveAdditionalStringProperties() bool {
 }
 
 func (t *openapiv2TypeTranslator) itemsType() string {
-	return ""
+	return schemaTypeOf(t.property.Items)
 }
 
 func (t *openapiv2TypeTranslator) additionalPropertiesType() string {
-	return ""
+	return schemaTypeOf(t.property.AdditionalProperties)
 }
 
 func (t *openapiv2TypeTranslator) additionalPropertiesItemsType() string {
-	return ""
+	values := t.property.AdditionalProperties
+	if values == nil || !values.IsA() || values.A == nil || values.A.Schema() == nil {
+		return ""
+	}
+	return schemaTypeOf(values.A.Schema().Items)
+}
+
+func schemaTypeOf(value *base.DynamicValue[*base.SchemaProxy, bool]) string {
+	if value == nil || !value.IsA() || value.A == nil {
+		return ""
+	}
+	schema := value.A.Schema()
+	if schema == nil || len(schema.Type) != 1 {
+		return ""
+	}
+	if schema.Extensions != nil {
+		if _, ok := schema.Extensions.Get("x-kubernetes-int-or-string"); ok {
+			return ""
+		}
+	}
+	return schema.Type[0]
 }
