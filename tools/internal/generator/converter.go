@@ -63,6 +63,9 @@ type TemplateData struct {
 	// Namespaced is true if a Kubernetes resource is namespaced or false otherwise
 	Namespaced bool
 
+	// SensitiveYAML is true if the rendered manifest embeds attributes that Terraform must redact
+	SensitiveYAML bool
+
 	// ResourceTypeStruct is the CamelCase version of the name used by resources for the Terraform type
 	ResourceTypeStruct string
 
@@ -142,6 +145,7 @@ type Property struct {
 	Required               bool
 	Optional               bool
 	Computed               bool
+	Sensitive              bool
 	Properties             []*Property
 	ValidatorsType         string
 	ValidatorsPackage      string

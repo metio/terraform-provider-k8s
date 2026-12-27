@@ -44,14 +44,15 @@ func crdV1AsTemplateData(crd *apiextensionsv1.CustomResourceDefinition) *Templat
 	typeName := resourceTypeName(group, kind, version.Name)
 
 	return &TemplateData{
-		BT:          "`",
-		Package:     goPackageName(group, version.Name),
-		Group:       group,
-		Version:     version.Name,
-		Kind:        kind,
-		PluralKind:  crd.Spec.Names.Plural,
-		Namespaced:  crd.Spec.Scope == apiextensionsv1.NamespaceScoped,
-		Description: description(schema.Description),
+		BT:            "`",
+		Package:       goPackageName(group, version.Name),
+		Group:         group,
+		Version:       version.Name,
+		Kind:          kind,
+		PluralKind:    crd.Spec.Names.Plural,
+		Namespaced:    crd.Spec.Scope == apiextensionsv1.NamespaceScoped,
+		SensitiveYAML: hasSensitiveAttributes(typeName),
+		Description:   description(schema.Description),
 
 		ResourceFile:         resourceFile(group, kind, version.Name),
 		ResourceTestFile:     resourceTestFile(group, kind, version.Name),
@@ -138,6 +139,7 @@ func crdV1Properties(schema *apiextensionsv1.JSONSchemaProps, imports *Additiona
 			Required:               slices.Contains(schema.Required, name),
 			Optional:               !slices.Contains(schema.Required, name),
 			Computed:               false,
+			Sensitive:              isSensitiveAttribute(terraformResourceName, propPath),
 			Properties:             nestedProperties,
 			ValidatorsType:         mapAttributeTypeToValidatorsType(attributeType),
 			ValidatorsPackage:      mapAttributeTypeToValidatorsPackage(attributeType),
