@@ -90,7 +90,7 @@ func (r *RbacAuthorizationK8SIoClusterRoleV1Manifest) Schema(_ context.Context, 
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							validators.NameValidator(),
+							validators.PathSegmentNameValidator(),
 							stringvalidator.LengthAtLeast(1),
 						},
 					},
