@@ -90,9 +90,9 @@ type BatchCronJobV1ManifestData struct {
 					Rules *[]struct {
 						Action      *string `tfsdk:"action" json:"action,omitempty"`
 						OnExitCodes *struct {
-							ContainerName *string   `tfsdk:"container_name" json:"containerName,omitempty"`
-							Operator      *string   `tfsdk:"operator" json:"operator,omitempty"`
-							Values        *[]string `tfsdk:"values" json:"values,omitempty"`
+							ContainerName *string  `tfsdk:"container_name" json:"containerName,omitempty"`
+							Operator      *string  `tfsdk:"operator" json:"operator,omitempty"`
+							Values        *[]int64 `tfsdk:"values" json:"values,omitempty"`
 						} `tfsdk:"on_exit_codes" json:"onExitCodes,omitempty"`
 						OnPodConditions *[]struct {
 							Status *string `tfsdk:"status" json:"status,omitempty"`
@@ -1093,8 +1093,8 @@ type BatchCronJobV1ManifestData struct {
 								LocalhostProfile *string `tfsdk:"localhost_profile" json:"localhostProfile,omitempty"`
 								Type             *string `tfsdk:"type" json:"type,omitempty"`
 							} `tfsdk:"seccomp_profile" json:"seccompProfile,omitempty"`
-							SupplementalGroups       *[]string `tfsdk:"supplemental_groups" json:"supplementalGroups,omitempty"`
-							SupplementalGroupsPolicy *string   `tfsdk:"supplemental_groups_policy" json:"supplementalGroupsPolicy,omitempty"`
+							SupplementalGroups       *[]int64 `tfsdk:"supplemental_groups" json:"supplementalGroups,omitempty"`
+							SupplementalGroupsPolicy *string  `tfsdk:"supplemental_groups_policy" json:"supplementalGroupsPolicy,omitempty"`
 							Sysctls                  *[]struct {
 								Name  *string `tfsdk:"name" json:"name,omitempty"`
 								Value *string `tfsdk:"value" json:"value,omitempty"`
@@ -1953,7 +1953,7 @@ func (r *BatchCronJobV1Manifest) Schema(_ context.Context, _ datasource.SchemaRe
 																"values": schema.ListAttribute{
 																	Description:         "Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.",
 																	MarkdownDescription: "Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.",
-																	ElementType:         types.StringType,
+																	ElementType:         types.Int64Type,
 																	Required:            true,
 																	Optional:            false,
 																	Computed:            false,
@@ -8679,7 +8679,7 @@ func (r *BatchCronJobV1Manifest) Schema(_ context.Context, _ datasource.SchemaRe
 															"supplemental_groups": schema.ListAttribute{
 																Description:         "A list of groups applied to the first process run in each container, in addition to the container's primary GID and fsGroup (if specified). If the SupplementalGroupsPolicy feature is enabled, the supplementalGroupsPolicy field determines whether these are in addition to or instead of any group memberships defined in the container image. If unspecified, no additional groups are added, though group memberships defined in the container image may still be used, depending on the supplementalGroupsPolicy field. Note that this field cannot be set when spec.os.name is windows.",
 																MarkdownDescription: "A list of groups applied to the first process run in each container, in addition to the container's primary GID and fsGroup (if specified). If the SupplementalGroupsPolicy feature is enabled, the supplementalGroupsPolicy field determines whether these are in addition to or instead of any group memberships defined in the container image. If unspecified, no additional groups are added, though group memberships defined in the container image may still be used, depending on the supplementalGroupsPolicy field. Note that this field cannot be set when spec.os.name is windows.",
-																ElementType:         types.StringType,
+																ElementType:         types.Int64Type,
 																Required:            false,
 																Optional:            true,
 																Computed:            false,
