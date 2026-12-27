@@ -440,8 +440,8 @@ func (r *KustomizeToolkitFluxcdIoKustomizationV1Manifest) Schema(_ context.Conte
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
-							stringvalidator.LengthAtMost(200),
+							stringvalidator.UTF8LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtMost(200),
 						},
 					},
 
@@ -452,8 +452,8 @@ func (r *KustomizeToolkitFluxcdIoKustomizationV1Manifest) Schema(_ context.Conte
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
-							stringvalidator.LengthAtMost(200),
+							stringvalidator.UTF8LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtMost(200),
 						},
 					},
 
@@ -585,8 +585,8 @@ func (r *KustomizeToolkitFluxcdIoKustomizationV1Manifest) Schema(_ context.Conte
 											Optional:            false,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtLeast(1),
-												stringvalidator.LengthAtMost(253),
+												stringvalidator.UTF8LengthAtLeast(1),
+												stringvalidator.UTF8LengthAtMost(253),
 											},
 										},
 
@@ -695,8 +695,8 @@ func (r *KustomizeToolkitFluxcdIoKustomizationV1Manifest) Schema(_ context.Conte
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
-							stringvalidator.LengthAtMost(63),
+							stringvalidator.UTF8LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtMost(63),
 						},
 					},
 

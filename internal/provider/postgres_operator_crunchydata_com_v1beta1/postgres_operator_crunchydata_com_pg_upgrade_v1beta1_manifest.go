@@ -1244,7 +1244,7 @@ func (r *PostgresOperatorCrunchydataComPgupgradeV1Beta1Manifest) Schema(_ contex
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtLeast(1),
 						},
 					},
 

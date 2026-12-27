@@ -143,7 +143,7 @@ func (r *ClustersClusternetIoClusterRegistrationRequestV1Beta1Manifest) Schema(_
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(30),
+							stringvalidator.UTF8LengthAtMost(30),
 							stringvalidator.RegexMatches(regexp.MustCompile(`[a-z0-9]([-a-z0-9]*[a-z0-9])?([a-z0-9]([-a-z0-9]*[a-z0-9]))*`), ""),
 						},
 					},
@@ -155,7 +155,7 @@ func (r *ClustersClusternetIoClusterRegistrationRequestV1Beta1Manifest) Schema(_
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(63),
+							stringvalidator.UTF8LengthAtMost(63),
 							stringvalidator.RegexMatches(regexp.MustCompile(`[a-z0-9]([-a-z0-9]*[a-z0-9])?`), ""),
 						},
 					},

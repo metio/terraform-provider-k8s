@@ -3154,7 +3154,7 @@ func (r *Pgv2PerconaComPerconaPgupgradeV2Manifest) Schema(_ context.Context, _ d
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtLeast(1),
 						},
 					},
 

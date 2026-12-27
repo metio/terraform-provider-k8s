@@ -163,7 +163,7 @@ func (r *AutoscalingK8SElasticCoElasticsearchAutoscalerV1Alpha1Manifest) Schema(
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 						},

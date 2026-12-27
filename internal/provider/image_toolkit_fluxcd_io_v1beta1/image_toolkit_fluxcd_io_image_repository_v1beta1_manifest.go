@@ -238,7 +238,7 @@ func (r *ImageToolkitFluxcdIoImageRepositoryV1Beta1Manifest) Schema(_ context.Co
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(253),
+							stringvalidator.UTF8LengthAtMost(253),
 						},
 					},
 

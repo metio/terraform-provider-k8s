@@ -256,7 +256,7 @@ func (r *AzureMicrosoftComStorageAccountV1Alpha1Manifest) Schema(_ context.Conte
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(0),
+							stringvalidator.UTF8LengthAtLeast(0),
 						},
 					},
 
@@ -330,7 +330,7 @@ func (r *AzureMicrosoftComStorageAccountV1Alpha1Manifest) Schema(_ context.Conte
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtLeast(1),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^[-\w\._\(\)]+$`), ""),
 						},
 					},

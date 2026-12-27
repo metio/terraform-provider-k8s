@@ -3334,8 +3334,8 @@ func (r *AppsEmqxIoEmqxEnterpriseV1Beta4Manifest) Schema(_ context.Context, _ da
 															Optional:            false,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(3),
-																stringvalidator.LengthAtMost(32),
+																stringvalidator.UTF8LengthAtLeast(3),
+																stringvalidator.UTF8LengthAtMost(32),
 															},
 														},
 													},

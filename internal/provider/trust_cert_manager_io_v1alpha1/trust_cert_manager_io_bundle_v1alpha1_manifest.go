@@ -370,8 +370,8 @@ func (r *TrustCertManagerIoBundleV1Alpha1Manifest) Schema(_ context.Context, _ d
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
-													stringvalidator.LengthAtMost(128),
+													stringvalidator.UTF8LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtMost(128),
 												},
 											},
 										},
@@ -399,7 +399,7 @@ func (r *TrustCertManagerIoBundleV1Alpha1Manifest) Schema(_ context.Context, _ d
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtMost(128),
+													stringvalidator.UTF8LengthAtMost(128),
 												},
 											},
 										},

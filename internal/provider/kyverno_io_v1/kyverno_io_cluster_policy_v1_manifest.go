@@ -4514,7 +4514,7 @@ func (r *KyvernoIoClusterPolicyV1Manifest) Schema(_ context.Context, _ datasourc
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(63),
+										stringvalidator.UTF8LengthAtMost(63),
 									},
 								},
 

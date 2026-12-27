@@ -642,7 +642,7 @@ func (r *InfrastructureClusterXK8SIoVsphereClusterV1Alpha3Manifest) Schema(_ con
 								Optional:            false,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 						},

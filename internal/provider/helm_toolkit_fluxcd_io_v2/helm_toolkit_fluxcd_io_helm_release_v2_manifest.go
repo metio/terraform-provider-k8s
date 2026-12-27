@@ -321,8 +321,8 @@ func (r *HelmToolkitFluxcdIoHelmReleaseV2Manifest) Schema(_ context.Context, _ d
 										Optional:            false,
 										Computed:            false,
 										Validators: []validator.String{
-											stringvalidator.LengthAtLeast(1),
-											stringvalidator.LengthAtMost(2048),
+											stringvalidator.UTF8LengthAtLeast(1),
+											stringvalidator.UTF8LengthAtMost(2048),
 										},
 									},
 
@@ -386,8 +386,8 @@ func (r *HelmToolkitFluxcdIoHelmReleaseV2Manifest) Schema(_ context.Context, _ d
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
-													stringvalidator.LengthAtMost(253),
+													stringvalidator.UTF8LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtMost(253),
 												},
 											},
 
@@ -398,8 +398,8 @@ func (r *HelmToolkitFluxcdIoHelmReleaseV2Manifest) Schema(_ context.Context, _ d
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
-													stringvalidator.LengthAtMost(63),
+													stringvalidator.UTF8LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtMost(63),
 												},
 											},
 										},
@@ -502,8 +502,8 @@ func (r *HelmToolkitFluxcdIoHelmReleaseV2Manifest) Schema(_ context.Context, _ d
 								Optional:            false,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
-									stringvalidator.LengthAtMost(253),
+									stringvalidator.UTF8LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtMost(253),
 								},
 							},
 
@@ -514,8 +514,8 @@ func (r *HelmToolkitFluxcdIoHelmReleaseV2Manifest) Schema(_ context.Context, _ d
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
-									stringvalidator.LengthAtMost(63),
+									stringvalidator.UTF8LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtMost(63),
 								},
 							},
 						},
@@ -999,8 +999,8 @@ func (r *HelmToolkitFluxcdIoHelmReleaseV2Manifest) Schema(_ context.Context, _ d
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
-							stringvalidator.LengthAtMost(53),
+							stringvalidator.UTF8LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtMost(53),
 						},
 					},
 
@@ -1079,8 +1079,8 @@ func (r *HelmToolkitFluxcdIoHelmReleaseV2Manifest) Schema(_ context.Context, _ d
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
-							stringvalidator.LengthAtMost(253),
+							stringvalidator.UTF8LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtMost(253),
 						},
 					},
 
@@ -1091,8 +1091,8 @@ func (r *HelmToolkitFluxcdIoHelmReleaseV2Manifest) Schema(_ context.Context, _ d
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
-							stringvalidator.LengthAtMost(63),
+							stringvalidator.UTF8LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtMost(63),
 						},
 					},
 
@@ -1111,8 +1111,8 @@ func (r *HelmToolkitFluxcdIoHelmReleaseV2Manifest) Schema(_ context.Context, _ d
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
-							stringvalidator.LengthAtMost(63),
+							stringvalidator.UTF8LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtMost(63),
 						},
 					},
 
@@ -1148,8 +1148,8 @@ func (r *HelmToolkitFluxcdIoHelmReleaseV2Manifest) Schema(_ context.Context, _ d
 											Optional:            false,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtLeast(1),
-												stringvalidator.LengthAtMost(253),
+												stringvalidator.UTF8LengthAtLeast(1),
+												stringvalidator.UTF8LengthAtMost(253),
 											},
 										},
 									},
@@ -1420,8 +1420,8 @@ func (r *HelmToolkitFluxcdIoHelmReleaseV2Manifest) Schema(_ context.Context, _ d
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
-										stringvalidator.LengthAtMost(253),
+										stringvalidator.UTF8LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtMost(253),
 									},
 								},
 
@@ -1440,7 +1440,7 @@ func (r *HelmToolkitFluxcdIoHelmReleaseV2Manifest) Schema(_ context.Context, _ d
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(250),
+										stringvalidator.UTF8LengthAtMost(250),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^([a-zA-Z0-9_\-.\\\/]|\[[0-9]{1,5}\])+$`), ""),
 									},
 								},
@@ -1452,7 +1452,7 @@ func (r *HelmToolkitFluxcdIoHelmReleaseV2Manifest) Schema(_ context.Context, _ d
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(253),
+										stringvalidator.UTF8LengthAtMost(253),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^[\-._a-zA-Z0-9]+$`), ""),
 									},
 								},

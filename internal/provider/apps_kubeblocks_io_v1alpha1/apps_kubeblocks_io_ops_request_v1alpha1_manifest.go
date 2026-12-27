@@ -1528,7 +1528,7 @@ func (r *AppsKubeblocksIoOpsRequestV1Alpha1Manifest) Schema(_ context.Context, _
 														Optional:            false,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtMost(54),
+															stringvalidator.UTF8LengthAtMost(54),
 															stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([a-z0-9\.\-]*[a-z0-9])?$`), ""),
 														},
 													},
@@ -5069,7 +5069,7 @@ func (r *AppsKubeblocksIoOpsRequestV1Alpha1Manifest) Schema(_ context.Context, _
 											Optional:            false,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtMost(63),
+												stringvalidator.UTF8LengthAtMost(63),
 												stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([a-z0-9\.\-]*[a-z0-9])?$`), ""),
 											},
 										},
@@ -5175,7 +5175,7 @@ func (r *AppsKubeblocksIoOpsRequestV1Alpha1Manifest) Schema(_ context.Context, _
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtMost(63),
+													stringvalidator.UTF8LengthAtMost(63),
 													stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([a-z0-9\.\-]*[a-z0-9])?$`), ""),
 												},
 											},
@@ -5414,7 +5414,7 @@ func (r *AppsKubeblocksIoOpsRequestV1Alpha1Manifest) Schema(_ context.Context, _
 											Optional:            true,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtMost(64),
+												stringvalidator.UTF8LengthAtMost(64),
 											},
 										},
 
@@ -5433,7 +5433,7 @@ func (r *AppsKubeblocksIoOpsRequestV1Alpha1Manifest) Schema(_ context.Context, _
 											Optional:            true,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtMost(32),
+												stringvalidator.UTF8LengthAtMost(32),
 											},
 										},
 									},

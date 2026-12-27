@@ -200,7 +200,7 @@ func (r *K8SMariadbComDatabaseV1Alpha1Manifest) Schema(_ context.Context, _ data
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(80),
+							stringvalidator.UTF8LengthAtMost(80),
 						},
 					},
 

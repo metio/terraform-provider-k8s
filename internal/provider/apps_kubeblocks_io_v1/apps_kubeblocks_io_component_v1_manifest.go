@@ -1294,7 +1294,7 @@ func (r *AppsKubeblocksIoComponentV1Manifest) Schema(_ context.Context, _ dataso
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(64),
+							stringvalidator.UTF8LengthAtMost(64),
 						},
 					},
 
@@ -1751,7 +1751,7 @@ func (r *AppsKubeblocksIoComponentV1Manifest) Schema(_ context.Context, _ dataso
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(54),
+										stringvalidator.UTF8LengthAtMost(54),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([a-z0-9\.\-]*[a-z0-9])?$`), ""),
 									},
 								},
@@ -6446,7 +6446,7 @@ func (r *AppsKubeblocksIoComponentV1Manifest) Schema(_ context.Context, _ dataso
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(32),
+							stringvalidator.UTF8LengthAtMost(32),
 						},
 					},
 
@@ -6479,7 +6479,7 @@ func (r *AppsKubeblocksIoComponentV1Manifest) Schema(_ context.Context, _ dataso
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(25),
+										stringvalidator.UTF8LengthAtMost(25),
 									},
 								},
 
@@ -6506,7 +6506,7 @@ func (r *AppsKubeblocksIoComponentV1Manifest) Schema(_ context.Context, _ dataso
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(25),
+										stringvalidator.UTF8LengthAtMost(25),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z]([a-z0-9\-]*[a-z0-9])?$`), ""),
 									},
 								},

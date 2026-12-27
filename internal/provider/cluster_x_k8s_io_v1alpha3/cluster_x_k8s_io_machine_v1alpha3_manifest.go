@@ -246,7 +246,7 @@ func (r *ClusterXK8SIoMachineV1Alpha3Manifest) Schema(_ context.Context, _ datas
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtLeast(1),
 						},
 					},
 

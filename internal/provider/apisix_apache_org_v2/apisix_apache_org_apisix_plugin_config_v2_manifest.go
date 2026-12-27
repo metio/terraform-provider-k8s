@@ -166,7 +166,7 @@ func (r *ApisixApacheOrgApisixPluginConfigV2Manifest) Schema(_ context.Context, 
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtLeast(1),
 									},
 								},
 

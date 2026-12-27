@@ -193,7 +193,7 @@ func (r *KarpenterK8SAwsEc2NodeClassV1Manifest) Schema(_ context.Context, _ data
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(30),
+										stringvalidator.UTF8LengthAtMost(30),
 									},
 								},
 

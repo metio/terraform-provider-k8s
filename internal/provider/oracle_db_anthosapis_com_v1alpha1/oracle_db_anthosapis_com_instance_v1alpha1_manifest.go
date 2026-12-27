@@ -390,7 +390,7 @@ func (r *OracleDbAnthosapisComInstanceV1Alpha1Manifest) Schema(_ context.Context
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(8),
+							stringvalidator.UTF8LengthAtMost(8),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Z][A-Z0-9]*$`), ""),
 						},
 					},

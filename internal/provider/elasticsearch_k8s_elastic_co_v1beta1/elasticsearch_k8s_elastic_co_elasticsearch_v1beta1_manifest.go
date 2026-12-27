@@ -2016,7 +2016,7 @@ func (r *ElasticsearchK8SElasticCoElasticsearchV1Beta1Manifest) Schema(_ context
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(23),
+										stringvalidator.UTF8LengthAtMost(23),
 										stringvalidator.RegexMatches(regexp.MustCompile(`[a-zA-Z0-9-]+`), ""),
 									},
 								},

@@ -250,7 +250,7 @@ func (r *HazelcastComMapV1Alpha1Manifest) Schema(_ context.Context, _ datasource
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtLeast(1),
 									},
 								},
 
@@ -347,7 +347,7 @@ func (r *HazelcastComMapV1Alpha1Manifest) Schema(_ context.Context, _ datasource
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtLeast(1),
 						},
 					},
 
@@ -672,7 +672,7 @@ func (r *HazelcastComMapV1Alpha1Manifest) Schema(_ context.Context, _ datasource
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtLeast(1),
 						},
 					},
 				},

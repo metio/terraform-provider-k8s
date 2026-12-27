@@ -290,7 +290,7 @@ func (r *DataFluidIoDatasetV1Alpha1Manifest) Schema(_ context.Context, _ datasou
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(5),
+										stringvalidator.UTF8LengthAtLeast(5),
 									},
 								},
 
@@ -301,7 +301,7 @@ func (r *DataFluidIoDatasetV1Alpha1Manifest) Schema(_ context.Context, _ datasou
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(0),
+										stringvalidator.UTF8LengthAtLeast(0),
 									},
 								},
 

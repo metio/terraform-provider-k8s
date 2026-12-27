@@ -2179,7 +2179,7 @@ func (r *TempoGrafanaComTempoMonolithicV1Alpha1Manifest) Schema(_ context.Contex
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 										},
@@ -2210,7 +2210,7 @@ func (r *TempoGrafanaComTempoMonolithicV1Alpha1Manifest) Schema(_ context.Contex
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 										},
@@ -2230,7 +2230,7 @@ func (r *TempoGrafanaComTempoMonolithicV1Alpha1Manifest) Schema(_ context.Contex
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 

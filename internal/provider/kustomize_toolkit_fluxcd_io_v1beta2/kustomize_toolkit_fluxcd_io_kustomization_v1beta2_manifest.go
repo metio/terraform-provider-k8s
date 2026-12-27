@@ -710,8 +710,8 @@ func (r *KustomizeToolkitFluxcdIoKustomizationV1Beta2Manifest) Schema(_ context.
 											Optional:            false,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtLeast(1),
-												stringvalidator.LengthAtMost(253),
+												stringvalidator.UTF8LengthAtLeast(1),
+												stringvalidator.UTF8LengthAtMost(253),
 											},
 										},
 
@@ -820,8 +820,8 @@ func (r *KustomizeToolkitFluxcdIoKustomizationV1Beta2Manifest) Schema(_ context.
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtLeast(1),
-							stringvalidator.LengthAtMost(63),
+							stringvalidator.UTF8LengthAtLeast(1),
+							stringvalidator.UTF8LengthAtMost(63),
 						},
 					},
 

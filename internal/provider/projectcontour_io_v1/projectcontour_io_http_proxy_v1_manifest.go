@@ -1044,8 +1044,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 														Optional:            false,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(1),
-															stringvalidator.LengthAtMost(4096),
+															stringvalidator.UTF8LengthAtLeast(1),
+															stringvalidator.UTF8LengthAtMost(4096),
 															stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$`), ""),
 														},
 													},
@@ -1062,8 +1062,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
-													stringvalidator.LengthAtMost(4096),
+													stringvalidator.UTF8LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtMost(4096),
 													stringvalidator.RegexMatches(regexp.MustCompile(`^[^()<>@,;:\\"\/[\]?={} \t\x7f\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f]+$`), ""),
 												},
 											},
@@ -1079,8 +1079,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 														Optional:            false,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(1),
-															stringvalidator.LengthAtMost(4096),
+															stringvalidator.UTF8LengthAtLeast(1),
+															stringvalidator.UTF8LengthAtMost(4096),
 															stringvalidator.RegexMatches(regexp.MustCompile(`^[^;\x7f\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f]+$`), ""),
 														},
 													},
@@ -1408,7 +1408,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																Optional:            true,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtLeast(1),
 																},
 															},
 														},
@@ -1428,7 +1428,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																Optional:            true,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtLeast(1),
 																},
 															},
 														},
@@ -1480,7 +1480,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 														Optional:            true,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(1),
+															stringvalidator.UTF8LengthAtLeast(1),
 														},
 													},
 
@@ -1491,7 +1491,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 														Optional:            false,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(1),
+															stringvalidator.UTF8LengthAtLeast(1),
 														},
 													},
 												},
@@ -1551,7 +1551,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																					Optional:            true,
 																					Computed:            false,
 																					Validators: []validator.String{
-																						stringvalidator.LengthAtLeast(1),
+																						stringvalidator.UTF8LengthAtLeast(1),
 																					},
 																				},
 																			},
@@ -1580,7 +1580,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																					Optional:            true,
 																					Computed:            false,
 																					Validators: []validator.String{
-																						stringvalidator.LengthAtLeast(1),
+																						stringvalidator.UTF8LengthAtLeast(1),
 																					},
 																				},
 
@@ -1591,7 +1591,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																					Optional:            true,
 																					Computed:            false,
 																					Validators: []validator.String{
-																						stringvalidator.LengthAtLeast(1),
+																						stringvalidator.UTF8LengthAtLeast(1),
 																					},
 																				},
 																			},
@@ -1710,7 +1710,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																					Optional:            true,
 																					Computed:            false,
 																					Validators: []validator.String{
-																						stringvalidator.LengthAtLeast(1),
+																						stringvalidator.UTF8LengthAtLeast(1),
 																					},
 																				},
 																			},
@@ -1779,7 +1779,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtLeast(1),
 																},
 															},
 
@@ -1790,7 +1790,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtLeast(1),
 																},
 															},
 														},
@@ -1858,7 +1858,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 														Optional:            false,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(1),
+															stringvalidator.UTF8LengthAtLeast(1),
 														},
 													},
 
@@ -1869,7 +1869,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 														Optional:            false,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(1),
+															stringvalidator.UTF8LengthAtLeast(1),
 														},
 													},
 												},
@@ -1895,8 +1895,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 											Optional:            true,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtLeast(1),
-												stringvalidator.LengthAtMost(253),
+												stringvalidator.UTF8LengthAtLeast(1),
+												stringvalidator.UTF8LengthAtMost(253),
 												stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$`), ""),
 											},
 										},
@@ -1987,7 +1987,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 														Optional:            false,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(1),
+															stringvalidator.UTF8LengthAtLeast(1),
 														},
 													},
 
@@ -1998,7 +1998,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 														Optional:            false,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(1),
+															stringvalidator.UTF8LengthAtLeast(1),
 														},
 													},
 												},
@@ -2083,8 +2083,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
-																		stringvalidator.LengthAtMost(4096),
+																		stringvalidator.UTF8LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtMost(4096),
 																		stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$`), ""),
 																	},
 																},
@@ -2101,8 +2101,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 															Optional:            false,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(1),
-																stringvalidator.LengthAtMost(4096),
+																stringvalidator.UTF8LengthAtLeast(1),
+																stringvalidator.UTF8LengthAtMost(4096),
 																stringvalidator.RegexMatches(regexp.MustCompile(`^[^()<>@,;:\\"\/[\]?={} \t\x7f\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f]+$`), ""),
 															},
 														},
@@ -2118,8 +2118,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
-																		stringvalidator.LengthAtMost(4096),
+																		stringvalidator.UTF8LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtMost(4096),
 																		stringvalidator.RegexMatches(regexp.MustCompile(`^[^;\x7f\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f]+$`), ""),
 																	},
 																},
@@ -2230,7 +2230,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtLeast(1),
 																	},
 																},
 
@@ -2241,7 +2241,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtLeast(1),
 																	},
 																},
 															},
@@ -2281,7 +2281,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtLeast(1),
 																	},
 																},
 
@@ -2292,7 +2292,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtLeast(1),
 																	},
 																},
 															},
@@ -2361,8 +2361,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 														Optional:            false,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(1),
-															stringvalidator.LengthAtMost(317),
+															stringvalidator.UTF8LengthAtLeast(1),
+															stringvalidator.UTF8LengthAtMost(317),
 														},
 													},
 
@@ -2373,8 +2373,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 														Optional:            false,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(1),
-															stringvalidator.LengthAtMost(250),
+															stringvalidator.UTF8LengthAtLeast(1),
+															stringvalidator.UTF8LengthAtMost(250),
 														},
 													},
 
@@ -2580,7 +2580,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 															Optional:            true,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(1),
+																stringvalidator.UTF8LengthAtLeast(1),
 															},
 														},
 													},
@@ -2600,7 +2600,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 															Optional:            true,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(1),
+																stringvalidator.UTF8LengthAtLeast(1),
 															},
 														},
 													},
@@ -2657,8 +2657,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
-																	stringvalidator.LengthAtMost(4096),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtMost(4096),
 																	stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$`), ""),
 																},
 															},
@@ -2675,8 +2675,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 														Optional:            false,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(1),
-															stringvalidator.LengthAtMost(4096),
+															stringvalidator.UTF8LengthAtLeast(1),
+															stringvalidator.UTF8LengthAtMost(4096),
 															stringvalidator.RegexMatches(regexp.MustCompile(`^[^()<>@,;:\\"\/[\]?={} \t\x7f\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f]+$`), ""),
 														},
 													},
@@ -2692,8 +2692,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
-																	stringvalidator.LengthAtMost(4096),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtMost(4096),
 																	stringvalidator.RegexMatches(regexp.MustCompile(`^[^;\x7f\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f]+$`), ""),
 																},
 															},
@@ -2804,7 +2804,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtLeast(1),
 																},
 															},
 
@@ -2815,7 +2815,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtLeast(1),
 																},
 															},
 														},
@@ -2855,7 +2855,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtLeast(1),
 																},
 															},
 
@@ -2866,7 +2866,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtLeast(1),
 																},
 															},
 														},
@@ -2935,8 +2935,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 													Optional:            false,
 													Computed:            false,
 													Validators: []validator.String{
-														stringvalidator.LengthAtLeast(1),
-														stringvalidator.LengthAtMost(317),
+														stringvalidator.UTF8LengthAtLeast(1),
+														stringvalidator.UTF8LengthAtMost(317),
 													},
 												},
 
@@ -2947,8 +2947,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 													Optional:            false,
 													Computed:            false,
 													Validators: []validator.String{
-														stringvalidator.LengthAtLeast(1),
-														stringvalidator.LengthAtMost(250),
+														stringvalidator.UTF8LengthAtLeast(1),
+														stringvalidator.UTF8LengthAtMost(250),
 													},
 												},
 
@@ -3033,7 +3033,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -3044,7 +3044,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -3055,7 +3055,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 										},
@@ -3312,7 +3312,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 											Optional:            false,
 											Computed:            false,
 											Validators: []validator.String{
-												stringvalidator.LengthAtLeast(1),
+												stringvalidator.UTF8LengthAtLeast(1),
 											},
 										},
 
@@ -3360,7 +3360,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 													Optional:            false,
 													Computed:            false,
 													Validators: []validator.String{
-														stringvalidator.LengthAtLeast(1),
+														stringvalidator.UTF8LengthAtLeast(1),
 													},
 												},
 
@@ -3375,8 +3375,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 															Optional:            false,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(1),
-																stringvalidator.LengthAtMost(317),
+																stringvalidator.UTF8LengthAtLeast(1),
+																stringvalidator.UTF8LengthAtMost(317),
 															},
 														},
 
@@ -3387,8 +3387,8 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 															Optional:            false,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(1),
-																stringvalidator.LengthAtMost(250),
+																stringvalidator.UTF8LengthAtLeast(1),
+																stringvalidator.UTF8LengthAtMost(250),
 															},
 														},
 
@@ -3454,7 +3454,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																				Optional:            true,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtLeast(1),
 																				},
 																			},
 																		},
@@ -3483,7 +3483,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																				Optional:            true,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtLeast(1),
 																				},
 																			},
 
@@ -3494,7 +3494,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																				Optional:            true,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtLeast(1),
 																				},
 																			},
 																		},
@@ -3613,7 +3613,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 																				Optional:            true,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtLeast(1),
 																				},
 																			},
 																		},
@@ -3682,7 +3682,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 															Optional:            false,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(1),
+																stringvalidator.UTF8LengthAtLeast(1),
 															},
 														},
 
@@ -3693,7 +3693,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 															Optional:            false,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(1),
+																stringvalidator.UTF8LengthAtLeast(1),
 															},
 														},
 													},
@@ -3751,7 +3751,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 
@@ -3770,7 +3770,7 @@ func (r *ProjectcontourIoHttpproxyV1Manifest) Schema(_ context.Context, _ dataso
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 

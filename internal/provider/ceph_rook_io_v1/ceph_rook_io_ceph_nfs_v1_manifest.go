@@ -1996,7 +1996,7 @@ func (r *CephRookIoCephNfsV1Manifest) Schema(_ context.Context, _ datasource.Sch
 															Optional:            false,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(1),
+																stringvalidator.UTF8LengthAtLeast(1),
 																stringvalidator.RegexMatches(regexp.MustCompile(`^[^:]+$`), ""),
 															},
 														},
@@ -2616,7 +2616,7 @@ func (r *CephRookIoCephNfsV1Manifest) Schema(_ context.Context, _ datasource.Sch
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtLeast(1),
 												},
 											},
 

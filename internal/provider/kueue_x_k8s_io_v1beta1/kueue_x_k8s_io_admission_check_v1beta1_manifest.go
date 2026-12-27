@@ -136,7 +136,7 @@ func (r *KueueXK8SIoAdmissionCheckV1Beta1Manifest) Schema(_ context.Context, _ d
 								Optional:            false,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtMost(253),
+									stringvalidator.UTF8LengthAtMost(253),
 									stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$`), ""),
 								},
 							},
@@ -148,7 +148,7 @@ func (r *KueueXK8SIoAdmissionCheckV1Beta1Manifest) Schema(_ context.Context, _ d
 								Optional:            false,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtMost(63),
+									stringvalidator.UTF8LengthAtMost(63),
 									stringvalidator.RegexMatches(regexp.MustCompile(`^(?i)[a-z]([-a-z0-9]*[a-z0-9])?$`), ""),
 								},
 							},
@@ -160,7 +160,7 @@ func (r *KueueXK8SIoAdmissionCheckV1Beta1Manifest) Schema(_ context.Context, _ d
 								Optional:            false,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtMost(63),
+									stringvalidator.UTF8LengthAtMost(63),
 									stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 								},
 							},

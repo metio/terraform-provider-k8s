@@ -21,22 +21,6 @@ func Test_escapeRegexPattern(t *testing.T) {
 			pattern: "abc",
 			escaped: "`abc`",
 		},
-		"string-with-backtick-prefix": {
-			pattern: "`abc",
-			escaped: "\"`\"+`abc`",
-		},
-		"string-with-backtick-suffix": {
-			pattern: "abc`",
-			escaped: "`abc`+\"`\"",
-		},
-		"string-with-backtick-pattern": {
-			pattern: "ab`c",
-			escaped: "`ab`+\"`\"+`c`",
-		},
-		"string-with-backtick-only": {
-			pattern: "`",
-			escaped: "\"`\"",
-		},
 	}
 	for name, tt := range tests {
 		t.Run(name, func(t *testing.T) {

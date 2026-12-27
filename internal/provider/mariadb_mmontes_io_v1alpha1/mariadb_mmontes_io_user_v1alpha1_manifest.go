@@ -149,7 +149,7 @@ func (r *MariadbMmontesIoUserV1Alpha1Manifest) Schema(_ context.Context, _ datas
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(255),
+							stringvalidator.UTF8LengthAtMost(255),
 						},
 					},
 
@@ -241,7 +241,7 @@ func (r *MariadbMmontesIoUserV1Alpha1Manifest) Schema(_ context.Context, _ datas
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(80),
+							stringvalidator.UTF8LengthAtMost(80),
 						},
 					},
 

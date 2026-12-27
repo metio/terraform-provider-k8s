@@ -198,8 +198,8 @@ func (r *NotificationToolkitFluxcdIoAlertV1Beta2Manifest) Schema(_ context.Conte
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
-										stringvalidator.LengthAtMost(53),
+										stringvalidator.UTF8LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtMost(53),
 									},
 								},
 
@@ -210,8 +210,8 @@ func (r *NotificationToolkitFluxcdIoAlertV1Beta2Manifest) Schema(_ context.Conte
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
-										stringvalidator.LengthAtMost(53),
+										stringvalidator.UTF8LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtMost(53),
 									},
 								},
 							},
@@ -263,7 +263,7 @@ func (r *NotificationToolkitFluxcdIoAlertV1Beta2Manifest) Schema(_ context.Conte
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(255),
+							stringvalidator.UTF8LengthAtMost(255),
 						},
 					},
 

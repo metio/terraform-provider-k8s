@@ -6,9 +6,9 @@
 package generator
 
 import (
-	"fmt"
-	"slices"
+	"strconv"
 	"strings"
+	"unicode/utf8"
 )
 
 type validatorExtractor interface {
@@ -170,36 +170,11 @@ func addValidatorImports(outer *Property, imports *AdditionalImports) {
 }
 
 func escapeRegexPattern(pattern string) string {
-	splits := strings.Split(pattern, "`")
-	splits = slices.DeleteFunc(splits, func(s string) bool {
-		return s == ""
-	})
-	if strings.Contains(pattern, "`") {
-		var sb strings.Builder
-		if strings.HasPrefix(pattern, "`") {
-			if len(splits) > 0 {
-				sb.WriteString(fmt.Sprintf(`"%c"+`, '`'))
-			} else {
-				sb.WriteString(fmt.Sprintf(`"%c"`, '`'))
-			}
-		}
-		for index, value := range splits {
-			if index > 0 && splits[index-1] != "" {
-				sb.WriteString(fmt.Sprintf(`+%c%s%c`, '`', value, '`'))
-			} else {
-				sb.WriteString(fmt.Sprintf(`%c%s%c`, '`', value, '`'))
-			}
-			if index < len(splits)-1 {
-				sb.WriteString(fmt.Sprintf(`+"%c"`, '`'))
-			}
-		}
-		if strings.HasSuffix(pattern, "`") {
-			if len(splits) > 0 {
-				sb.WriteString(fmt.Sprintf(`+"%c"`, '`'))
-			}
-		}
-		return sb.String()
-	} else {
-		return fmt.Sprintf("%c%s%c", '`', pattern, '`')
+	// A raw string literal keeps the generated code readable, but it cannot hold a
+	// backtick, drops carriage returns, and Go source admits no NUL, no byte-order
+	// mark and no invalid UTF-8. Any of those needs an interpreted literal.
+	if utf8.ValidString(pattern) && !strings.ContainsAny(pattern, "`\r\x00\uFEFF") {
+		return "`" + pattern + "`"
 	}
+	return strconv.Quote(pattern)
 }

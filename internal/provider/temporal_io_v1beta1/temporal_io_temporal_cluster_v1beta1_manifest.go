@@ -2691,7 +2691,7 @@ func (r *TemporalIoTemporalClusterV1Beta1Manifest) Schema(_ context.Context, _ d
 																					Optional:            false,
 																					Computed:            false,
 																					Validators: []validator.String{
-																						stringvalidator.LengthAtLeast(1),
+																						stringvalidator.UTF8LengthAtLeast(1),
 																					},
 																				},
 																			},
@@ -3192,7 +3192,7 @@ func (r *TemporalIoTemporalClusterV1Beta1Manifest) Schema(_ context.Context, _ d
 																Optional:            true,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtLeast(1),
 																},
 															},
 

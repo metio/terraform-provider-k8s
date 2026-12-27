@@ -254,7 +254,7 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(253),
+										stringvalidator.UTF8LengthAtMost(253),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$`), ""),
 									},
 								},
@@ -266,8 +266,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
-										stringvalidator.LengthAtMost(63),
+										stringvalidator.UTF8LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtMost(63),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$`), ""),
 									},
 								},
@@ -279,8 +279,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
-										stringvalidator.LengthAtMost(253),
+										stringvalidator.UTF8LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtMost(253),
 									},
 								},
 
@@ -291,8 +291,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
-										stringvalidator.LengthAtMost(63),
+										stringvalidator.UTF8LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtMost(63),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 									},
 								},
@@ -316,8 +316,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 									Optional:            true,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtLeast(1),
-										stringvalidator.LengthAtMost(253),
+										stringvalidator.UTF8LengthAtLeast(1),
+										stringvalidator.UTF8LengthAtMost(253),
 										stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$`), ""),
 									},
 								},
@@ -354,7 +354,7 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtMost(253),
+																		stringvalidator.UTF8LengthAtMost(253),
 																		stringvalidator.RegexMatches(regexp.MustCompile(`^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$`), ""),
 																	},
 																},
@@ -366,8 +366,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
-																		stringvalidator.LengthAtMost(63),
+																		stringvalidator.UTF8LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtMost(63),
 																		stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$`), ""),
 																	},
 																},
@@ -379,8 +379,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
-																		stringvalidator.LengthAtMost(253),
+																		stringvalidator.UTF8LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtMost(253),
 																	},
 																},
 															},
@@ -405,8 +405,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																				Optional:            false,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
-																					stringvalidator.LengthAtMost(256),
+																					stringvalidator.UTF8LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtMost(256),
 																					stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Za-z0-9!#$%&'*+\-.^_\x60|~]+$`), ""),
 																				},
 																			},
@@ -418,8 +418,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																				Optional:            false,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
-																					stringvalidator.LengthAtMost(4096),
+																					stringvalidator.UTF8LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtMost(4096),
 																				},
 																			},
 																		},
@@ -450,8 +450,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																				Optional:            false,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
-																					stringvalidator.LengthAtMost(256),
+																					stringvalidator.UTF8LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtMost(256),
 																					stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Za-z0-9!#$%&'*+\-.^_\x60|~]+$`), ""),
 																				},
 																			},
@@ -463,8 +463,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																				Optional:            false,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
-																					stringvalidator.LengthAtMost(4096),
+																					stringvalidator.UTF8LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtMost(4096),
 																				},
 																			},
 																		},
@@ -494,7 +494,7 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																			Optional:            true,
 																			Computed:            false,
 																			Validators: []validator.String{
-																				stringvalidator.LengthAtMost(253),
+																				stringvalidator.UTF8LengthAtMost(253),
 																				stringvalidator.RegexMatches(regexp.MustCompile(`^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$`), ""),
 																			},
 																		},
@@ -506,8 +506,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																			Optional:            true,
 																			Computed:            false,
 																			Validators: []validator.String{
-																				stringvalidator.LengthAtLeast(1),
-																				stringvalidator.LengthAtMost(63),
+																				stringvalidator.UTF8LengthAtLeast(1),
+																				stringvalidator.UTF8LengthAtMost(63),
 																				stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$`), ""),
 																			},
 																		},
@@ -519,8 +519,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																			Optional:            false,
 																			Computed:            false,
 																			Validators: []validator.String{
-																				stringvalidator.LengthAtLeast(1),
-																				stringvalidator.LengthAtMost(253),
+																				stringvalidator.UTF8LengthAtLeast(1),
+																				stringvalidator.UTF8LengthAtMost(253),
 																			},
 																		},
 
@@ -531,8 +531,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																			Optional:            true,
 																			Computed:            false,
 																			Validators: []validator.String{
-																				stringvalidator.LengthAtLeast(1),
-																				stringvalidator.LengthAtMost(63),
+																				stringvalidator.UTF8LengthAtLeast(1),
+																				stringvalidator.UTF8LengthAtMost(63),
 																				stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 																			},
 																		},
@@ -575,8 +575,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																				Optional:            false,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
-																					stringvalidator.LengthAtMost(256),
+																					stringvalidator.UTF8LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtMost(256),
 																					stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Za-z0-9!#$%&'*+\-.^_\x60|~]+$`), ""),
 																				},
 																			},
@@ -588,8 +588,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																				Optional:            false,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
-																					stringvalidator.LengthAtMost(4096),
+																					stringvalidator.UTF8LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtMost(4096),
 																				},
 																			},
 																		},
@@ -620,8 +620,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																				Optional:            false,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
-																					stringvalidator.LengthAtMost(256),
+																					stringvalidator.UTF8LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtMost(256),
 																					stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Za-z0-9!#$%&'*+\-.^_\x60|~]+$`), ""),
 																				},
 																			},
@@ -633,8 +633,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																				Optional:            false,
 																				Computed:            false,
 																				Validators: []validator.String{
-																					stringvalidator.LengthAtLeast(1),
-																					stringvalidator.LengthAtMost(4096),
+																					stringvalidator.UTF8LengthAtLeast(1),
+																					stringvalidator.UTF8LengthAtMost(4096),
 																				},
 																			},
 																		},
@@ -673,7 +673,7 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtMost(253),
+													stringvalidator.UTF8LengthAtMost(253),
 													stringvalidator.RegexMatches(regexp.MustCompile(`^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$`), ""),
 												},
 											},
@@ -685,8 +685,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
-													stringvalidator.LengthAtMost(63),
+													stringvalidator.UTF8LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtMost(63),
 													stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$`), ""),
 												},
 											},
@@ -698,8 +698,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
-													stringvalidator.LengthAtMost(253),
+													stringvalidator.UTF8LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtMost(253),
 												},
 											},
 
@@ -710,8 +710,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 												Optional:            true,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(1),
-													stringvalidator.LengthAtMost(63),
+													stringvalidator.UTF8LengthAtLeast(1),
+													stringvalidator.UTF8LengthAtMost(63),
 													stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 												},
 											},
@@ -762,7 +762,7 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 														Optional:            false,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtMost(253),
+															stringvalidator.UTF8LengthAtMost(253),
 															stringvalidator.RegexMatches(regexp.MustCompile(`^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$`), ""),
 														},
 													},
@@ -774,8 +774,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 														Optional:            false,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(1),
-															stringvalidator.LengthAtMost(63),
+															stringvalidator.UTF8LengthAtLeast(1),
+															stringvalidator.UTF8LengthAtMost(63),
 															stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$`), ""),
 														},
 													},
@@ -787,8 +787,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 														Optional:            false,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtLeast(1),
-															stringvalidator.LengthAtMost(253),
+															stringvalidator.UTF8LengthAtLeast(1),
+															stringvalidator.UTF8LengthAtMost(253),
 														},
 													},
 												},
@@ -813,8 +813,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
-																		stringvalidator.LengthAtMost(256),
+																		stringvalidator.UTF8LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtMost(256),
 																		stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Za-z0-9!#$%&'*+\-.^_\x60|~]+$`), ""),
 																	},
 																},
@@ -826,8 +826,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
-																		stringvalidator.LengthAtMost(4096),
+																		stringvalidator.UTF8LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtMost(4096),
 																	},
 																},
 															},
@@ -858,8 +858,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
-																		stringvalidator.LengthAtMost(256),
+																		stringvalidator.UTF8LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtMost(256),
 																		stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Za-z0-9!#$%&'*+\-.^_\x60|~]+$`), ""),
 																	},
 																},
@@ -871,8 +871,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
-																		stringvalidator.LengthAtMost(4096),
+																		stringvalidator.UTF8LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtMost(4096),
 																	},
 																},
 															},
@@ -902,7 +902,7 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																Optional:            true,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtMost(253),
+																	stringvalidator.UTF8LengthAtMost(253),
 																	stringvalidator.RegexMatches(regexp.MustCompile(`^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$`), ""),
 																},
 															},
@@ -914,8 +914,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																Optional:            true,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
-																	stringvalidator.LengthAtMost(63),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtMost(63),
 																	stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$`), ""),
 																},
 															},
@@ -927,8 +927,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																Optional:            false,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
-																	stringvalidator.LengthAtMost(253),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtMost(253),
 																},
 															},
 
@@ -939,8 +939,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																Optional:            true,
 																Computed:            false,
 																Validators: []validator.String{
-																	stringvalidator.LengthAtLeast(1),
-																	stringvalidator.LengthAtMost(63),
+																	stringvalidator.UTF8LengthAtLeast(1),
+																	stringvalidator.UTF8LengthAtMost(63),
 																	stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`), ""),
 																},
 															},
@@ -983,8 +983,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
-																		stringvalidator.LengthAtMost(256),
+																		stringvalidator.UTF8LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtMost(256),
 																		stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Za-z0-9!#$%&'*+\-.^_\x60|~]+$`), ""),
 																	},
 																},
@@ -996,8 +996,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
-																		stringvalidator.LengthAtMost(4096),
+																		stringvalidator.UTF8LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtMost(4096),
 																	},
 																},
 															},
@@ -1028,8 +1028,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
-																		stringvalidator.LengthAtMost(256),
+																		stringvalidator.UTF8LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtMost(256),
 																		stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Za-z0-9!#$%&'*+\-.^_\x60|~]+$`), ""),
 																	},
 																},
@@ -1041,8 +1041,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
-																		stringvalidator.LengthAtMost(4096),
+																		stringvalidator.UTF8LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtMost(4096),
 																	},
 																},
 															},
@@ -1091,8 +1091,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 															Optional:            false,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(1),
-																stringvalidator.LengthAtMost(256),
+																stringvalidator.UTF8LengthAtLeast(1),
+																stringvalidator.UTF8LengthAtMost(256),
 																stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Za-z0-9!#$%&'*+\-.^_\x60|~]+$`), ""),
 															},
 														},
@@ -1115,8 +1115,8 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 															Optional:            false,
 															Computed:            false,
 															Validators: []validator.String{
-																stringvalidator.LengthAtLeast(1),
-																stringvalidator.LengthAtMost(4096),
+																stringvalidator.UTF8LengthAtLeast(1),
+																stringvalidator.UTF8LengthAtMost(4096),
 															},
 														},
 													},
@@ -1137,7 +1137,7 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 														Optional:            true,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtMost(1024),
+															stringvalidator.UTF8LengthAtMost(1024),
 														},
 													},
 
@@ -1148,7 +1148,7 @@ func (r *GatewayNetworkingK8SIoGrpcrouteV1Manifest) Schema(_ context.Context, _ 
 														Optional:            true,
 														Computed:            false,
 														Validators: []validator.String{
-															stringvalidator.LengthAtMost(1024),
+															stringvalidator.UTF8LengthAtMost(1024),
 														},
 													},
 

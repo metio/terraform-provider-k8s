@@ -3964,7 +3964,7 @@ func (r *RayIoRayServiceV1Manifest) Schema(_ context.Context, _ datasource.Schem
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtMost(32768),
+																		stringvalidator.UTF8LengthAtMost(32768),
 																	},
 																},
 
@@ -3986,8 +3986,8 @@ func (r *RayIoRayServiceV1Manifest) Schema(_ context.Context, _ datasource.Schem
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtLeast(1),
-																		stringvalidator.LengthAtMost(1024),
+																		stringvalidator.UTF8LengthAtLeast(1),
+																		stringvalidator.UTF8LengthAtMost(1024),
 																		stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$`), ""),
 																	},
 																},
@@ -4010,7 +4010,7 @@ func (r *RayIoRayServiceV1Manifest) Schema(_ context.Context, _ datasource.Schem
 																	Optional:            false,
 																	Computed:            false,
 																	Validators: []validator.String{
-																		stringvalidator.LengthAtMost(316),
+																		stringvalidator.UTF8LengthAtMost(316),
 																		stringvalidator.RegexMatches(regexp.MustCompile(`^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$`), ""),
 																	},
 																},
@@ -4066,7 +4066,7 @@ func (r *RayIoRayServiceV1Manifest) Schema(_ context.Context, _ datasource.Schem
 																						Optional:            true,
 																						Computed:            false,
 																						Validators: []validator.String{
-																							stringvalidator.LengthAtMost(316),
+																							stringvalidator.UTF8LengthAtMost(316),
 																							stringvalidator.RegexMatches(regexp.MustCompile(`^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$`), ""),
 																						},
 																					},
@@ -22048,7 +22048,7 @@ func (r *RayIoRayServiceV1Manifest) Schema(_ context.Context, _ datasource.Schem
 													Optional:            false,
 													Computed:            false,
 													Validators: []validator.String{
-														stringvalidator.LengthAtMost(32768),
+														stringvalidator.UTF8LengthAtMost(32768),
 													},
 												},
 
@@ -22070,8 +22070,8 @@ func (r *RayIoRayServiceV1Manifest) Schema(_ context.Context, _ datasource.Schem
 													Optional:            false,
 													Computed:            false,
 													Validators: []validator.String{
-														stringvalidator.LengthAtLeast(1),
-														stringvalidator.LengthAtMost(1024),
+														stringvalidator.UTF8LengthAtLeast(1),
+														stringvalidator.UTF8LengthAtMost(1024),
 														stringvalidator.RegexMatches(regexp.MustCompile(`^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$`), ""),
 													},
 												},
@@ -22094,7 +22094,7 @@ func (r *RayIoRayServiceV1Manifest) Schema(_ context.Context, _ datasource.Schem
 													Optional:            false,
 													Computed:            false,
 													Validators: []validator.String{
-														stringvalidator.LengthAtMost(316),
+														stringvalidator.UTF8LengthAtMost(316),
 														stringvalidator.RegexMatches(regexp.MustCompile(`^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$`), ""),
 													},
 												},
@@ -22150,7 +22150,7 @@ func (r *RayIoRayServiceV1Manifest) Schema(_ context.Context, _ datasource.Schem
 																		Optional:            true,
 																		Computed:            false,
 																		Validators: []validator.String{
-																			stringvalidator.LengthAtMost(316),
+																			stringvalidator.UTF8LengthAtMost(316),
 																			stringvalidator.RegexMatches(regexp.MustCompile(`^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$`), ""),
 																		},
 																	},

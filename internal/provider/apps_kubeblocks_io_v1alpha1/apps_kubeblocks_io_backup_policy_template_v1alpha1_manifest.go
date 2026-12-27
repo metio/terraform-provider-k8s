@@ -1493,7 +1493,7 @@ func (r *AppsKubeblocksIoBackupPolicyTemplateV1Alpha1Manifest) Schema(_ context.
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(20),
+							stringvalidator.UTF8LengthAtMost(20),
 						},
 					},
 				},

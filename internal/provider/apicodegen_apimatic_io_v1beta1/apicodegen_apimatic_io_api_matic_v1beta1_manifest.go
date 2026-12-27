@@ -323,7 +323,7 @@ func (r *ApicodegenApimaticIoApimaticV1Beta1Manifest) Schema(_ context.Context, 
 								Optional:            false,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 
@@ -558,7 +558,7 @@ func (r *ApicodegenApimaticIoApimaticV1Beta1Manifest) Schema(_ context.Context, 
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 									stringvalidator.AtLeastOneOf(path.MatchRelative().AtParent().AtName("node_affinity"), path.MatchRelative().AtParent().AtName("node_selector"), path.MatchRelative().AtParent().AtName("pod_affinity"), path.MatchRelative().AtParent().AtName("tolerations")),
 								},
 							},
@@ -980,7 +980,7 @@ func (r *ApicodegenApimaticIoApimaticV1Beta1Manifest) Schema(_ context.Context, 
 										Optional:            true,
 										Computed:            false,
 										Validators: []validator.String{
-											stringvalidator.LengthAtLeast(1),
+											stringvalidator.UTF8LengthAtLeast(1),
 										},
 									},
 
@@ -1156,7 +1156,7 @@ func (r *ApicodegenApimaticIoApimaticV1Beta1Manifest) Schema(_ context.Context, 
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 
@@ -1175,7 +1175,7 @@ func (r *ApicodegenApimaticIoApimaticV1Beta1Manifest) Schema(_ context.Context, 
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 
@@ -1216,7 +1216,7 @@ func (r *ApicodegenApimaticIoApimaticV1Beta1Manifest) Schema(_ context.Context, 
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 
@@ -1411,7 +1411,7 @@ func (r *ApicodegenApimaticIoApimaticV1Beta1Manifest) Schema(_ context.Context, 
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 
@@ -1430,7 +1430,7 @@ func (r *ApicodegenApimaticIoApimaticV1Beta1Manifest) Schema(_ context.Context, 
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 
@@ -1476,7 +1476,7 @@ func (r *ApicodegenApimaticIoApimaticV1Beta1Manifest) Schema(_ context.Context, 
 										Optional:            true,
 										Computed:            false,
 										Validators: []validator.String{
-											stringvalidator.LengthAtLeast(1),
+											stringvalidator.UTF8LengthAtLeast(1),
 										},
 									},
 
@@ -1529,7 +1529,7 @@ func (r *ApicodegenApimaticIoApimaticV1Beta1Manifest) Schema(_ context.Context, 
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 
@@ -1579,7 +1579,7 @@ func (r *ApicodegenApimaticIoApimaticV1Beta1Manifest) Schema(_ context.Context, 
 								Optional:            true,
 								Computed:            false,
 								Validators: []validator.String{
-									stringvalidator.LengthAtLeast(1),
+									stringvalidator.UTF8LengthAtLeast(1),
 								},
 							},
 

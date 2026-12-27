@@ -24,7 +24,7 @@ func (v *openapiv2ValidatorExtractor) integerWithMinimum() string {
 	if v.property.Type[0] == "integer" && v.property.Minimum != nil {
 		v.imports.Int64Validator = true
 		minimum := *v.property.Minimum
-		if v.property.ExclusiveMinimum.IsA() && v.property.ExclusiveMinimum.A {
+		if openapiv2Exclusive(v.property.ExclusiveMinimum) {
 			minimum = minimum + float64(1)
 		}
 		return fmt.Sprintf("int64validator.AtLeast(%v)", minimum)
@@ -36,7 +36,7 @@ func (v *openapiv2ValidatorExtractor) integerWithMaximum() string {
 	if v.property.Type[0] == "integer" && v.property.Maximum != nil {
 		v.imports.Int64Validator = true
 		maximum := *v.property.Maximum
-		if v.property.ExclusiveMaximum.IsA() && v.property.ExclusiveMaximum.A {
+		if openapiv2Exclusive(v.property.ExclusiveMaximum) {
 			maximum = maximum - float64(1)
 		}
 		return fmt.Sprintf("int64validator.AtMost(%v)", maximum)
@@ -55,24 +55,22 @@ func (v *openapiv2ValidatorExtractor) integerWithEnums() string {
 
 func (v *openapiv2ValidatorExtractor) numberWithMinimum() string {
 	if v.property.Type[0] == "number" && v.property.Minimum != nil {
-		v.imports.Float64Validator = true
-		minimum := *v.property.Minimum
-		if v.property.ExclusiveMinimum.IsA() && v.property.ExclusiveMinimum.A {
-			minimum = minimum + float64(1)
+		if openapiv2Exclusive(v.property.ExclusiveMinimum) {
+			return fmt.Sprintf("validators.Float64GreaterThanValidator(%v)", *v.property.Minimum)
 		}
-		return fmt.Sprintf("float64validator.AtLeast(%v)", minimum)
+		v.imports.Float64Validator = true
+		return fmt.Sprintf("float64validator.AtLeast(%v)", *v.property.Minimum)
 	}
 	return ""
 }
 
 func (v *openapiv2ValidatorExtractor) numberWithMaximum() string {
 	if v.property.Type[0] == "number" && v.property.Maximum != nil {
-		v.imports.Float64Validator = true
-		maximum := *v.property.Maximum
-		if v.property.ExclusiveMaximum.IsA() && v.property.ExclusiveMaximum.A {
-			maximum = maximum - float64(1)
+		if openapiv2Exclusive(v.property.ExclusiveMaximum) {
+			return fmt.Sprintf("validators.Float64LessThanValidator(%v)", *v.property.Maximum)
 		}
-		return fmt.Sprintf("float64validator.AtMost(%v)", maximum)
+		v.imports.Float64Validator = true
+		return fmt.Sprintf("float64validator.AtMost(%v)", *v.property.Maximum)
 	}
 	return ""
 }
@@ -103,7 +101,7 @@ func (v *openapiv2ValidatorExtractor) stringWithDateTimeFormat() string {
 func (v *openapiv2ValidatorExtractor) stringWithMinimumLength() string {
 	if v.property.Type[0] == "string" && v.property.MinLength != nil {
 		v.imports.StringValidator = true
-		return fmt.Sprintf("stringvalidator.LengthAtLeast(%v)", v.property.MinLength)
+		return fmt.Sprintf("stringvalidator.UTF8LengthAtLeast(%v)", *v.property.MinLength)
 	}
 	return ""
 }
@@ -111,7 +109,7 @@ func (v *openapiv2ValidatorExtractor) stringWithMinimumLength() string {
 func (v *openapiv2ValidatorExtractor) stringWithMaximumLength() string {
 	if v.property.Type[0] == "string" && v.property.MaxLength != nil {
 		v.imports.StringValidator = true
-		return fmt.Sprintf("stringvalidator.LengthAtMost(%v)", *v.property.MaxLength)
+		return fmt.Sprintf("stringvalidator.UTF8LengthAtMost(%v)", *v.property.MaxLength)
 	}
 	return ""
 }
@@ -132,6 +130,11 @@ func (v *openapiv2ValidatorExtractor) stringWithPattern() string {
 		return fmt.Sprintf(`stringvalidator.RegexMatches(regexp.MustCompile(%s), "")`, escapeRegexPattern(v.property.Pattern))
 	}
 	return ""
+}
+
+// A property without the keyword has a nil value, on which IsA panics.
+func openapiv2Exclusive(exclusive *base.DynamicValue[bool, float64]) bool {
+	return exclusive != nil && exclusive.IsA() && exclusive.A
 }
 
 func openapiv2IntEnums(enums []*yaml.Node) []int64 {

@@ -3897,7 +3897,7 @@ func (r *JobsmanagerRaczyloComManagedJobV1Beta1Manifest) Schema(_ context.Contex
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtLeast(5),
+													stringvalidator.UTF8LengthAtLeast(5),
 												},
 											},
 
@@ -3908,7 +3908,7 @@ func (r *JobsmanagerRaczyloComManagedJobV1Beta1Manifest) Schema(_ context.Contex
 												Optional:            false,
 												Computed:            false,
 												Validators: []validator.String{
-													stringvalidator.LengthAtMost(40),
+													stringvalidator.UTF8LengthAtMost(40),
 													stringvalidator.RegexMatches(regexp.MustCompile(`[a-z0-9-]+`), ""),
 												},
 											},
@@ -6234,7 +6234,7 @@ func (r *JobsmanagerRaczyloComManagedJobV1Beta1Manifest) Schema(_ context.Contex
 									Optional:            false,
 									Computed:            false,
 									Validators: []validator.String{
-										stringvalidator.LengthAtMost(40),
+										stringvalidator.UTF8LengthAtMost(40),
 										stringvalidator.RegexMatches(regexp.MustCompile(`[a-z0-9-]+`), ""),
 									},
 								},

@@ -183,7 +183,7 @@ func (r *ServicebindingIoServiceBindingV1Alpha3Manifest) Schema(_ context.Contex
 						Optional:            true,
 						Computed:            false,
 						Validators: []validator.String{
-							stringvalidator.LengthAtMost(253),
+							stringvalidator.UTF8LengthAtMost(253),
 							stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9\-\.]*$`), ""),
 						},
 					},
