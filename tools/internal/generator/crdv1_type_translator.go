@@ -139,3 +139,15 @@ func (t *crd1TypeTranslator) itemsHaveAdditionalStringProperties() bool {
 	return t.property.Items.Schema.AdditionalProperties != nil &&
 		t.property.Items.Schema.AdditionalProperties.Schema.Type == "string"
 }
+
+func (t *crd1TypeTranslator) itemsType() string {
+	return ""
+}
+
+func (t *crd1TypeTranslator) additionalPropertiesType() string {
+	return ""
+}
+
+func (t *crd1TypeTranslator) additionalPropertiesItemsType() string {
+	return ""
+}

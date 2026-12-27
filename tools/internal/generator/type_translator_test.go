@@ -123,6 +123,198 @@ func TestTranslateTypeWith(t *testing.T) {
 			goType:        "[]string",
 			customType:    "",
 		},
+		"CRDv1/array-of-integers": {
+			translator: &crd1TypeTranslator{
+				property: &apiextensionsv1.JSONSchemaProps{
+					Type: "array",
+					Items: &apiextensionsv1.JSONSchemaPropsOrArray{
+						Schema: &apiextensionsv1.JSONSchemaProps{
+							Type: "integer",
+						},
+					},
+				},
+			},
+			attributeType: "schema.ListAttribute",
+			elementType:   "types.Int64Type",
+			valueType:     "types.List",
+			goType:        "[]int64",
+			customType:    "",
+		},
+		"CRDv1/array-of-int32-integers": {
+			translator: &crd1TypeTranslator{
+				property: &apiextensionsv1.JSONSchemaProps{
+					Type: "array",
+					Items: &apiextensionsv1.JSONSchemaPropsOrArray{
+						Schema: &apiextensionsv1.JSONSchemaProps{
+							Type:   "integer",
+							Format: "int32",
+						},
+					},
+				},
+			},
+			attributeType: "schema.ListAttribute",
+			elementType:   "types.Int64Type",
+			valueType:     "types.List",
+			goType:        "[]int64",
+			customType:    "",
+		},
+		"CRDv1/array-of-numbers": {
+			translator: &crd1TypeTranslator{
+				property: &apiextensionsv1.JSONSchemaProps{
+					Type: "array",
+					Items: &apiextensionsv1.JSONSchemaPropsOrArray{
+						Schema: &apiextensionsv1.JSONSchemaProps{
+							Type: "number",
+						},
+					},
+				},
+			},
+			attributeType: "schema.ListAttribute",
+			elementType:   "types.Float64Type",
+			valueType:     "types.List",
+			goType:        "[]float64",
+			customType:    "",
+		},
+		"CRDv1/array-of-booleans": {
+			translator: &crd1TypeTranslator{
+				property: &apiextensionsv1.JSONSchemaProps{
+					Type: "array",
+					Items: &apiextensionsv1.JSONSchemaPropsOrArray{
+						Schema: &apiextensionsv1.JSONSchemaProps{
+							Type: "boolean",
+						},
+					},
+				},
+			},
+			attributeType: "schema.ListAttribute",
+			elementType:   "types.BoolType",
+			valueType:     "types.List",
+			goType:        "[]bool",
+			customType:    "",
+		},
+		"CRDv1/array-of-strings": {
+			translator: &crd1TypeTranslator{
+				property: &apiextensionsv1.JSONSchemaProps{
+					Type: "array",
+					Items: &apiextensionsv1.JSONSchemaPropsOrArray{
+						Schema: &apiextensionsv1.JSONSchemaProps{
+							Type: "string",
+						},
+					},
+				},
+			},
+			attributeType: "schema.ListAttribute",
+			elementType:   "types.StringType",
+			valueType:     "types.List",
+			goType:        "[]string",
+			customType:    "",
+		},
+		"CRDv1/array-of-int-or-string": {
+			translator: &crd1TypeTranslator{
+				property: &apiextensionsv1.JSONSchemaProps{
+					Type: "array",
+					Items: &apiextensionsv1.JSONSchemaPropsOrArray{
+						Schema: &apiextensionsv1.JSONSchemaProps{
+							Type:         "integer",
+							XIntOrString: true,
+						},
+					},
+				},
+			},
+			attributeType: "schema.ListAttribute",
+			elementType:   "types.StringType",
+			valueType:     "types.List",
+			goType:        "[]string",
+			customType:    "",
+		},
+		"CRDv1/array-of-typeless-items": {
+			translator: &crd1TypeTranslator{
+				property: &apiextensionsv1.JSONSchemaProps{
+					Type: "array",
+					Items: &apiextensionsv1.JSONSchemaPropsOrArray{
+						Schema: &apiextensionsv1.JSONSchemaProps{},
+					},
+				},
+			},
+			attributeType: "schema.ListAttribute",
+			elementType:   "types.StringType",
+			valueType:     "types.List",
+			goType:        "[]string",
+			customType:    "",
+		},
+		"CRDv1/object-with-additional-integer-properties": {
+			translator: &crd1TypeTranslator{
+				property: &apiextensionsv1.JSONSchemaProps{
+					Type: "object",
+					AdditionalProperties: &apiextensionsv1.JSONSchemaPropsOrBool{
+						Schema: &apiextensionsv1.JSONSchemaProps{
+							Type: "integer",
+						},
+					},
+				},
+			},
+			attributeType: "schema.MapAttribute",
+			elementType:   "types.Int64Type",
+			valueType:     "types.Map",
+			goType:        "map[string]int64",
+			customType:    "",
+		},
+		"CRDv1/object-with-additional-number-properties": {
+			translator: &crd1TypeTranslator{
+				property: &apiextensionsv1.JSONSchemaProps{
+					Type: "object",
+					AdditionalProperties: &apiextensionsv1.JSONSchemaPropsOrBool{
+						Schema: &apiextensionsv1.JSONSchemaProps{
+							Type: "number",
+						},
+					},
+				},
+			},
+			attributeType: "schema.MapAttribute",
+			elementType:   "types.Float64Type",
+			valueType:     "types.Map",
+			goType:        "map[string]float64",
+			customType:    "",
+		},
+		"CRDv1/object-with-additional-boolean-properties": {
+			translator: &crd1TypeTranslator{
+				property: &apiextensionsv1.JSONSchemaProps{
+					Type: "object",
+					AdditionalProperties: &apiextensionsv1.JSONSchemaPropsOrBool{
+						Schema: &apiextensionsv1.JSONSchemaProps{
+							Type: "boolean",
+						},
+					},
+				},
+			},
+			attributeType: "schema.MapAttribute",
+			elementType:   "types.BoolType",
+			valueType:     "types.Map",
+			goType:        "map[string]bool",
+			customType:    "",
+		},
+		"CRDv1/object-with-additional-array-properties-having-integer-items": {
+			translator: &crd1TypeTranslator{
+				property: &apiextensionsv1.JSONSchemaProps{
+					Type: "object",
+					AdditionalProperties: &apiextensionsv1.JSONSchemaPropsOrBool{
+						Schema: &apiextensionsv1.JSONSchemaProps{
+							Type: "array",
+							Items: &apiextensionsv1.JSONSchemaPropsOrArray{
+								Schema: &apiextensionsv1.JSONSchemaProps{
+									Type: "integer",
+								},
+							},
+						},
+					},
+				},
+			},
+			attributeType: "schema.MapAttribute",
+			elementType:   "types.ListType{ElemType: types.Int64Type}",
+			valueType:     "types.Map",
+			goType:        "map[string][]int64",
+			customType:    "",
+		},
 		"CRDv1/object": {
 			translator: &crd1TypeTranslator{
 				property: &apiextensionsv1.JSONSchemaProps{
@@ -585,6 +777,257 @@ func TestTranslateTypeWith(t *testing.T) {
 			elementType:   "types.StringType",
 			valueType:     "types.List",
 			goType:        "[]string",
+			customType:    "",
+		},
+		"OpenAPIv2/array-of-integers": {
+			translator: &openapiv2TypeTranslator{
+				property: &base.Schema{
+					Type: []string{"array"},
+					Items: &base.DynamicValue[*base.SchemaProxy, bool]{
+						N: 0,
+						A: base.CreateSchemaProxy(&base.Schema{
+							Type: []string{"integer"},
+						}),
+						B: false,
+					},
+				},
+			},
+			attributeType: "schema.ListAttribute",
+			elementType:   "types.Int64Type",
+			valueType:     "types.List",
+			goType:        "[]int64",
+			customType:    "",
+		},
+		"OpenAPIv2/array-of-int32-integers": {
+			translator: &openapiv2TypeTranslator{
+				property: &base.Schema{
+					Type: []string{"array"},
+					Items: &base.DynamicValue[*base.SchemaProxy, bool]{
+						N: 0,
+						A: base.CreateSchemaProxy(&base.Schema{
+							Type:   []string{"integer"},
+							Format: "int32",
+						}),
+						B: false,
+					},
+				},
+			},
+			attributeType: "schema.ListAttribute",
+			elementType:   "types.Int64Type",
+			valueType:     "types.List",
+			goType:        "[]int64",
+			customType:    "",
+		},
+		"OpenAPIv2/array-of-numbers": {
+			translator: &openapiv2TypeTranslator{
+				property: &base.Schema{
+					Type: []string{"array"},
+					Items: &base.DynamicValue[*base.SchemaProxy, bool]{
+						N: 0,
+						A: base.CreateSchemaProxy(&base.Schema{
+							Type: []string{"number"},
+						}),
+						B: false,
+					},
+				},
+			},
+			attributeType: "schema.ListAttribute",
+			elementType:   "types.Float64Type",
+			valueType:     "types.List",
+			goType:        "[]float64",
+			customType:    "",
+		},
+		"OpenAPIv2/array-of-booleans": {
+			translator: &openapiv2TypeTranslator{
+				property: &base.Schema{
+					Type: []string{"array"},
+					Items: &base.DynamicValue[*base.SchemaProxy, bool]{
+						N: 0,
+						A: base.CreateSchemaProxy(&base.Schema{
+							Type: []string{"boolean"},
+						}),
+						B: false,
+					},
+				},
+			},
+			attributeType: "schema.ListAttribute",
+			elementType:   "types.BoolType",
+			valueType:     "types.List",
+			goType:        "[]bool",
+			customType:    "",
+		},
+		"OpenAPIv2/array-of-strings": {
+			translator: &openapiv2TypeTranslator{
+				property: &base.Schema{
+					Type: []string{"array"},
+					Items: &base.DynamicValue[*base.SchemaProxy, bool]{
+						N: 0,
+						A: base.CreateSchemaProxy(&base.Schema{
+							Type: []string{"string"},
+						}),
+						B: false,
+					},
+				},
+			},
+			attributeType: "schema.ListAttribute",
+			elementType:   "types.StringType",
+			valueType:     "types.List",
+			goType:        "[]string",
+			customType:    "",
+		},
+		"OpenAPIv2/array-of-int-or-string": {
+			translator: &openapiv2TypeTranslator{
+				property: &base.Schema{
+					Type: []string{"array"},
+					Items: &base.DynamicValue[*base.SchemaProxy, bool]{
+						N: 0,
+						A: base.CreateSchemaProxy(&base.Schema{
+							Type:       []string{"integer"},
+							Extensions: orderedmap.FromPairs(orderedmap.NewPair("x-kubernetes-int-or-string", &yaml.Node{Value: "true"})),
+						}),
+						B: false,
+					},
+				},
+			},
+			attributeType: "schema.ListAttribute",
+			elementType:   "types.StringType",
+			valueType:     "types.List",
+			goType:        "[]string",
+			customType:    "",
+		},
+		"OpenAPIv2/array-of-typeless-items": {
+			translator: &openapiv2TypeTranslator{
+				property: &base.Schema{
+					Type: []string{"array"},
+					Items: &base.DynamicValue[*base.SchemaProxy, bool]{
+						N: 0,
+						A: base.CreateSchemaProxy(&base.Schema{}),
+						B: false,
+					},
+				},
+			},
+			attributeType: "schema.ListAttribute",
+			elementType:   "types.StringType",
+			valueType:     "types.List",
+			goType:        "[]string",
+			customType:    "",
+		},
+		"OpenAPIv2/array-of-multi-type-items": {
+			translator: &openapiv2TypeTranslator{
+				property: &base.Schema{
+					Type: []string{"array"},
+					Items: &base.DynamicValue[*base.SchemaProxy, bool]{
+						N: 0,
+						A: base.CreateSchemaProxy(&base.Schema{
+							Type: []string{"integer", "string"},
+						}),
+						B: false,
+					},
+				},
+			},
+			attributeType: "schema.ListAttribute",
+			elementType:   "types.StringType",
+			valueType:     "types.List",
+			goType:        "[]string",
+			customType:    "",
+		},
+		"OpenAPIv2/object-with-additional-integer-properties": {
+			translator: &openapiv2TypeTranslator{
+				property: &base.Schema{
+					Type: []string{"object"},
+					AdditionalProperties: &base.DynamicValue[*base.SchemaProxy, bool]{
+						N: 0,
+						A: base.CreateSchemaProxy(&base.Schema{
+							Type: []string{"integer"},
+						}),
+						B: false,
+					},
+				},
+			},
+			attributeType: "schema.MapAttribute",
+			elementType:   "types.Int64Type",
+			valueType:     "types.Map",
+			goType:        "map[string]int64",
+			customType:    "",
+		},
+		"OpenAPIv2/object-with-additional-number-properties": {
+			translator: &openapiv2TypeTranslator{
+				property: &base.Schema{
+					Type: []string{"object"},
+					AdditionalProperties: &base.DynamicValue[*base.SchemaProxy, bool]{
+						N: 0,
+						A: base.CreateSchemaProxy(&base.Schema{
+							Type: []string{"number"},
+						}),
+						B: false,
+					},
+				},
+			},
+			attributeType: "schema.MapAttribute",
+			elementType:   "types.Float64Type",
+			valueType:     "types.Map",
+			goType:        "map[string]float64",
+			customType:    "",
+		},
+		"OpenAPIv2/object-with-additional-boolean-properties": {
+			translator: &openapiv2TypeTranslator{
+				property: &base.Schema{
+					Type: []string{"object"},
+					AdditionalProperties: &base.DynamicValue[*base.SchemaProxy, bool]{
+						N: 0,
+						A: base.CreateSchemaProxy(&base.Schema{
+							Type: []string{"boolean"},
+						}),
+						B: false,
+					},
+				},
+			},
+			attributeType: "schema.MapAttribute",
+			elementType:   "types.BoolType",
+			valueType:     "types.Map",
+			goType:        "map[string]bool",
+			customType:    "",
+		},
+		"OpenAPIv2/object-with-additional-array-properties-having-integer-items": {
+			translator: &openapiv2TypeTranslator{
+				property: &base.Schema{
+					Type: []string{"object"},
+					AdditionalProperties: &base.DynamicValue[*base.SchemaProxy, bool]{
+						N: 0,
+						A: base.CreateSchemaProxy(&base.Schema{
+							Type: []string{"array"},
+							Items: &base.DynamicValue[*base.SchemaProxy, bool]{
+								N: 0,
+								A: base.CreateSchemaProxy(&base.Schema{
+									Type: []string{"integer"},
+								}),
+								B: false,
+							},
+						}),
+						B: false,
+					},
+				},
+			},
+			attributeType: "schema.MapAttribute",
+			elementType:   "types.ListType{ElemType: types.Int64Type}",
+			valueType:     "types.Map",
+			goType:        "map[string][]int64",
+			customType:    "",
+		},
+		"OpenAPIv2/object-with-additional-properties-true": {
+			translator: &openapiv2TypeTranslator{
+				property: &base.Schema{
+					Type: []string{"object"},
+					AdditionalProperties: &base.DynamicValue[*base.SchemaProxy, bool]{
+						N: 1,
+						B: true,
+					},
+				},
+			},
+			attributeType: "schema.MapAttribute",
+			elementType:   "types.StringType",
+			valueType:     "types.Map",
+			goType:        "map[string]string",
 			customType:    "",
 		},
 		"OpenAPIv2/object": {

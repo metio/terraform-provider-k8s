@@ -32,6 +32,11 @@ type typeTranslator interface {
 	additionalPropertiesHaveAdditionalPropertiesWithStringItems() bool
 	itemsHaveUnknownFields() bool
 	itemsHaveAdditionalStringProperties() bool
+	// itemsType, additionalPropertiesType and additionalPropertiesItemsType return the type of the nested schema, or an
+	// empty string when the schema is absent, has no single type or is an int-or-string.
+	itemsType() string
+	additionalPropertiesType() string
+	additionalPropertiesItemsType() string
 }
 
 func translateTypeWith(translator typeTranslator, terraformResourceName string, propPath string) (attributeType string, valueType string, elementType string, goType string, customType string) {

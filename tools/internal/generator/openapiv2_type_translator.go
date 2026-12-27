@@ -117,6 +117,7 @@ func (t *openapiv2TypeTranslator) isArrayWithObjectItems() bool {
 	return len(t.property.Type) > 0 && t.property.Type[0] == "array" &&
 		t.property.Items != nil &&
 		t.property.Items.IsA() &&
+		len(t.property.Items.A.Schema().Type) > 0 &&
 		t.property.Items.A.Schema().Type[0] == "object"
 }
 
@@ -189,4 +190,16 @@ func (t *openapiv2TypeTranslator) itemsHaveAdditionalStringProperties() bool {
 	return t.property.Items.A.Schema().AdditionalProperties != nil &&
 		t.property.Items.A.Schema().AdditionalProperties.IsA() &&
 		t.property.Items.A.Schema().AdditionalProperties.A.Schema().Type[0] == "string"
+}
+
+func (t *openapiv2TypeTranslator) itemsType() string {
+	return ""
+}
+
+func (t *openapiv2TypeTranslator) additionalPropertiesType() string {
+	return ""
+}
+
+func (t *openapiv2TypeTranslator) additionalPropertiesItemsType() string {
+	return ""
 }
