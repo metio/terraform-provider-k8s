@@ -58,14 +58,15 @@ func openAPIv2AsTemplateData(definition *base.SchemaProxy, namespaced bool) *Tem
 	typeName := resourceTypeName(group, kind, version)
 
 	return &TemplateData{
-		BT:          "`",
-		Package:     goPackageName(group, version),
-		Group:       group,
-		Version:     version,
-		Kind:        kind,
-		PluralKind:  pluralForm(kind),
-		Namespaced:  namespaced,
-		Description: description(schema.Description),
+		BT:            "`",
+		Package:       goPackageName(group, version),
+		Group:         group,
+		Version:       version,
+		Kind:          kind,
+		PluralKind:    pluralForm(kind),
+		Namespaced:    namespaced,
+		SensitiveYAML: hasSensitiveAttributes(typeName),
+		Description:   description(schema.Description),
 
 		ResourceFile:         resourceFile(group, kind, version),
 		ResourceTestFile:     resourceTestFile(group, kind, version),
@@ -150,6 +151,7 @@ func openAPIv2Properties(schema *base.Schema, imports *AdditionalImports, path s
 					Required:               slices.Contains(schema.Required, name),
 					Optional:               !slices.Contains(schema.Required, name),
 					Computed:               false,
+					Sensitive:              isSensitiveAttribute(terraformResourceName, propPath),
 					Properties:             nestedProperties,
 					ValidatorsType:         mapAttributeTypeToValidatorsType(attributeType),
 					ValidatorsPackage:      mapAttributeTypeToValidatorsPackage(attributeType),

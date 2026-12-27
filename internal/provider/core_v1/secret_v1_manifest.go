@@ -62,6 +62,7 @@ func (r *SecretV1Manifest) Schema(_ context.Context, _ datasource.SchemaRequest,
 				Required:            false,
 				Optional:            false,
 				Computed:            true,
+				Sensitive:           true,
 			},
 
 			"metadata": schema.SingleNestedAttribute{
@@ -127,6 +128,7 @@ func (r *SecretV1Manifest) Schema(_ context.Context, _ datasource.SchemaRequest,
 				Required:            false,
 				Optional:            true,
 				Computed:            false,
+				Sensitive:           true,
 			},
 
 			"immutable": schema.BoolAttribute{
@@ -144,6 +146,7 @@ func (r *SecretV1Manifest) Schema(_ context.Context, _ datasource.SchemaRequest,
 				Required:            false,
 				Optional:            true,
 				Computed:            false,
+				Sensitive:           true,
 			},
 
 			"type": schema.StringAttribute{

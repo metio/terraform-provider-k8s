@@ -2,4 +2,7 @@ output "manifests" {
   value = {
     "example" = data.{{ .FullManifestTypeName }}.example.yaml
   }
+  {{- if .SensitiveYAML }}
+  sensitive = true
+  {{- end }}
 }

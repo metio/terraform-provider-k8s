@@ -25,6 +25,9 @@
     Required:            {{ .Required }},
     Optional:            {{ .Optional }},
     Computed:            {{ .Computed }},
+    {{ if .Sensitive -}}
+    Sensitive:           true,
+    {{ end -}}
     {{ if gt (len .Validators) 0 -}}
     Validators: []{{ .ValidatorsType }}{
         {{ range $index, $validator := .Validators -}}

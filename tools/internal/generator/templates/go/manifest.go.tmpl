@@ -94,6 +94,9 @@ func (r *{{ .ManifestTypeStruct }}) Schema(_ context.Context, _ datasource.Schem
 				Required:            false,
 				Optional:            false,
 				Computed:            true,
+				{{- if .SensitiveYAML }}
+				Sensitive:           true,
+				{{- end }}
 			},
 
 			"metadata": schema.SingleNestedAttribute{
