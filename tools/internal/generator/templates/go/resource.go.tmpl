@@ -228,7 +228,7 @@ func (r *{{ .ResourceTypeStruct }}) Schema(_ context.Context, _ resource.SchemaR
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							validators.NameValidator(),
+							{{ if .PathSegmentName }}validators.PathSegmentNameValidator(){{ else }}validators.NameValidator(){{ end }},
 							stringvalidator.LengthAtLeast(1),
 						},
 						PlanModifiers: []planmodifier.String{

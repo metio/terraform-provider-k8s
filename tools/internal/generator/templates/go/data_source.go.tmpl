@@ -95,7 +95,7 @@ func (r *{{ .DataSourceTypeStruct }}) Schema(_ context.Context, _ datasource.Sch
 						Optional:            false,
 						Computed:            false,
 						Validators: []validator.String{
-							validators.NameValidator(),
+							{{ if .PathSegmentName }}validators.PathSegmentNameValidator(){{ else }}validators.NameValidator(){{ end }},
 							stringvalidator.LengthAtLeast(1),
 						},
 					},

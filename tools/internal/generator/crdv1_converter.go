@@ -44,15 +44,16 @@ func crdV1AsTemplateData(crd *apiextensionsv1.CustomResourceDefinition) *Templat
 	typeName := resourceTypeName(group, kind, version.Name)
 
 	return &TemplateData{
-		BT:            "`",
-		Package:       goPackageName(group, version.Name),
-		Group:         group,
-		Version:       version.Name,
-		Kind:          kind,
-		PluralKind:    crd.Spec.Names.Plural,
-		Namespaced:    crd.Spec.Scope == apiextensionsv1.NamespaceScoped,
-		SensitiveYAML: hasSensitiveAttributes(typeName),
-		Description:   description(schema.Description),
+		BT:              "`",
+		Package:         goPackageName(group, version.Name),
+		Group:           group,
+		Version:         version.Name,
+		Kind:            kind,
+		PluralKind:      crd.Spec.Names.Plural,
+		Namespaced:      crd.Spec.Scope == apiextensionsv1.NamespaceScoped,
+		PathSegmentName: hasPathSegmentName(group, kind),
+		SensitiveYAML:   hasSensitiveAttributes(typeName),
+		Description:     description(schema.Description),
 
 		ResourceFile:         resourceFile(group, kind, version.Name),
 		ResourceTestFile:     resourceTestFile(group, kind, version.Name),

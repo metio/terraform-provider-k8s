@@ -63,6 +63,9 @@ type TemplateData struct {
 	// Namespaced is true if a Kubernetes resource is namespaced or false otherwise
 	Namespaced bool
 
+	// PathSegmentName is true if Kubernetes validates the name of a resource as a path segment instead of a DNS subdomain
+	PathSegmentName bool
+
 	// SensitiveYAML is true if the rendered manifest embeds attributes that Terraform must redact
 	SensitiveYAML bool
 
