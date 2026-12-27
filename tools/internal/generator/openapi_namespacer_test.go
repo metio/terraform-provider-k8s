@@ -21,6 +21,7 @@ func Test_isNamespacedObject_True(t *testing.T) {
 
 func Test_isNamespacedObject_False(t *testing.T) {
 	tests := []string{
+		"io.k8s.api.core.v1.PersistentVolume",
 		"io.k8s.api.rbac.v1.ClusterRole",
 		"io.k8s.api.rbac.v1.ClusterRoleBinding",
 	}
