@@ -139,3 +139,33 @@ func (t *crd1TypeTranslator) itemsHaveAdditionalStringProperties() bool {
 	return t.property.Items.Schema.AdditionalProperties != nil &&
 		t.property.Items.Schema.AdditionalProperties.Schema.Type == "string"
 }
+
+func (t *crd1TypeTranslator) itemsType() string {
+	if t.property.Items == nil {
+		return ""
+	}
+	return crd1SchemaType(t.property.Items.Schema)
+}
+
+func (t *crd1TypeTranslator) additionalPropertiesType() string {
+	if t.property.AdditionalProperties == nil {
+		return ""
+	}
+	return crd1SchemaType(t.property.AdditionalProperties.Schema)
+}
+
+func (t *crd1TypeTranslator) additionalPropertiesItemsType() string {
+	if t.property.AdditionalProperties == nil ||
+		t.property.AdditionalProperties.Schema == nil ||
+		t.property.AdditionalProperties.Schema.Items == nil {
+		return ""
+	}
+	return crd1SchemaType(t.property.AdditionalProperties.Schema.Items.Schema)
+}
+
+func crd1SchemaType(schema *apiextensionsv1.JSONSchemaProps) string {
+	if schema == nil || schema.XIntOrString {
+		return ""
+	}
+	return schema.Type
+}

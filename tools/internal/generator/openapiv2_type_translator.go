@@ -117,6 +117,7 @@ func (t *openapiv2TypeTranslator) isArrayWithObjectItems() bool {
 	return len(t.property.Type) > 0 && t.property.Type[0] == "array" &&
 		t.property.Items != nil &&
 		t.property.Items.IsA() &&
+		len(t.property.Items.A.Schema().Type) > 0 &&
 		t.property.Items.A.Schema().Type[0] == "object"
 }
 
@@ -189,4 +190,36 @@ func (t *openapiv2TypeTranslator) itemsHaveAdditionalStringProperties() bool {
 	return t.property.Items.A.Schema().AdditionalProperties != nil &&
 		t.property.Items.A.Schema().AdditionalProperties.IsA() &&
 		t.property.Items.A.Schema().AdditionalProperties.A.Schema().Type[0] == "string"
+}
+
+func (t *openapiv2TypeTranslator) itemsType() string {
+	return schemaTypeOf(t.property.Items)
+}
+
+func (t *openapiv2TypeTranslator) additionalPropertiesType() string {
+	return schemaTypeOf(t.property.AdditionalProperties)
+}
+
+func (t *openapiv2TypeTranslator) additionalPropertiesItemsType() string {
+	values := t.property.AdditionalProperties
+	if values == nil || !values.IsA() || values.A == nil || values.A.Schema() == nil {
+		return ""
+	}
+	return schemaTypeOf(values.A.Schema().Items)
+}
+
+func schemaTypeOf(value *base.DynamicValue[*base.SchemaProxy, bool]) string {
+	if value == nil || !value.IsA() || value.A == nil {
+		return ""
+	}
+	schema := value.A.Schema()
+	if schema == nil || len(schema.Type) != 1 {
+		return ""
+	}
+	if schema.Extensions != nil {
+		if _, ok := schema.Extensions.Get("x-kubernetes-int-or-string"); ok {
+			return ""
+		}
+	}
+	return schema.Type[0]
 }
