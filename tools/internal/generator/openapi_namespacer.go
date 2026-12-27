@@ -19,7 +19,6 @@ var namespacedObjects = []string{
 	"io.k8s.api.core.v1.ConfigMap",
 	"io.k8s.api.core.v1.Endpoints",
 	"io.k8s.api.core.v1.LimitRange",
-	"io.k8s.api.core.v1.PersistentVolume",
 	"io.k8s.api.core.v1.PersistentVolumeClaim",
 	"io.k8s.api.core.v1.Pod",
 	"io.k8s.api.core.v1.ReplicationController",

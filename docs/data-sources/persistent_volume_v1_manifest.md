@@ -15,8 +15,7 @@ PersistentVolume (PV) is a storage resource provisioned by an administrator. It 
 ```terraform
 data "k8s_persistent_volume_v1_manifest" "example" {
   metadata = {
-    name      = "some-name"
-    namespace = "some-namespace"
+    name = "some-name"
   }
 }
 ```
@@ -42,7 +41,6 @@ data "k8s_persistent_volume_v1_manifest" "example" {
 Required:
 
 - `name` (String) Unique identifier for this object. See https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names for more details.
-- `namespace` (String) Namespaces provides a mechanism for isolating groups of resources within a single cluster. See https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/ for more details.
 
 Optional:
 
